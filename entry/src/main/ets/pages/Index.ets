@@ -9,6 +9,7 @@ struct Index {
         Text(this.message)
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
+          .fontColor($r('app.color.primary'))
       }
       .width('100%')
     }
