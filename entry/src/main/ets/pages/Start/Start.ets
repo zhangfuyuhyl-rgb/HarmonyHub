@@ -1,6 +1,9 @@
 import router from '@ohos.router'
+import { TOKEN_KEY } from '../../constants'
 import { AdvertClass } from '../../models/advert'
 import { UserSettingClass } from '../../utils/setting'
+
+PersistentStorage.PersistProp(TOKEN_KEY, "")
 @Entry
 @Component
 struct Start {
@@ -18,9 +21,7 @@ struct Start {
       if(this.adObj.adTime===0){
         clearInterval(this.timer)
         //因为广告页是不可能返回的，所以这里使用replaceUrl
-        router.replaceUrl({
-          url:'pages/Index'
-        })
+        this.toNext()
         //因为下面还有逻辑，所以这里加上return截断函数运行
         return
       }
@@ -29,6 +30,19 @@ struct Start {
   }
   aboutToDisappear(){
     clearInterval(this.timer)
+  }
+
+  //去下一个页面
+  toNext(){
+    if(AppStorage.Get<string>(TOKEN_KEY)){
+      router.replaceUrl({
+        url:'pages/Index'
+      })
+    }else{
+      router.replaceUrl({
+        url:'pages/Login/Login'
+      })
+    }
   }
   build() {
     Stack({alignContent:Alignment.TopEnd}){
@@ -50,9 +64,7 @@ struct Start {
         .backgroundColor($r('app.color.background_page'))
         .textAlign(TextAlign.Center)
         .onClick(()=>{
-          router.replaceUrl({
-            url:'pages/Index'
-          })
+          this.toNext()
         })
     }
     .width('100%')

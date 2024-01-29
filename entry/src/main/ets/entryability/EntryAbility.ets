@@ -1,6 +1,7 @@
 import UIAbility from '@ohos.app.ability.UIAbility';
 import hilog from '@ohos.hilog';
 import window from '@ohos.window';
+import { TOKEN_KEY } from '../constants/token_key';
 import { AdvertClass } from '../models/advert';
 import { UserSettingClass } from '../utils/setting';
 
@@ -39,7 +40,12 @@ export default class EntryAbility extends UIAbility {
       //去广告页
       windowStage.loadContent('pages/Start/Start');
     }else{
-      windowStage.loadContent('pages/Index');
+      const token=await userSetting.getUserToken()
+      if(token){
+        windowStage.loadContent('pages/Index');
+      }else{
+        windowStage.loadContent('pages/Login/Login');
+      }
     }
 
   }

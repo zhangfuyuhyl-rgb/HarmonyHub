@@ -1,6 +1,6 @@
 //用首选项读取广告 设置广告
 import preferences from '@ohos.data.preferences'
-import {USER_SETTING,USER_SETTING_AD} from '../constants'
+import {USER_SETTING,USER_SETTING_AD,TOKEN_KEY} from '../constants'
 import { AdvertClass } from '../models/advert'
 
 //用户广告只是用户设置的一种-还可以设置用户的其他行为
@@ -35,4 +35,18 @@ export class UserSettingClass{
     //写入磁盘
     await adStore.flush()
   }
+
+  //读取token值
+  async getUserToken():Promise<string>{
+    const adStore = await this.getStore()
+   return await adStore.get(TOKEN_KEY,"") as string
+  }
+
+  //设置token到首选项
+  async setUserToken(token:string){
+    const adStore=await this.getStore()
+    await adStore.put(TOKEN_KEY,token)
+    //写入磁盘
+    await adStore.flush()
+}
 }
