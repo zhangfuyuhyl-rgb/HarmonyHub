@@ -1,5 +1,9 @@
 import { TOKEN_KEY } from '../../constants/token_key'
 import { LoginForm, LoginFormModel } from '../../models/user'
+import {login} from '../../api'
+import { UserSettingClass } from '../../utils/setting'
+import router from '@ohos.router'
+
 PersistentStorage.PersistProp(TOKEN_KEY, "")
 @Entry
 @Component
@@ -12,8 +16,8 @@ struct Login {
 
   @State
   accountForm:LoginFormModel=new LoginFormModel({
-    account:'',
-    password:''
+    account:'zhangfuyu',
+    password:'123456'
   })
 
   @Styles
@@ -31,6 +35,23 @@ struct Login {
       return true
     }
     return false
+  }
+
+  async login(){
+    try{
+      this.showLoading=true
+      const token= await login(this.accountForm)
+      //写入持久化
+      AppStorage.Set<string>(TOKEN_KEY,token)
+      new UserSettingClass(getContext(this)).setUserToken(token)
+      router.replaceUrl({
+        url:'pages/Index'
+      })
+    }catch (error){
+      
+    } finally {
+      this.showLoading=false
+    }
   }
 
   build() {
@@ -55,6 +76,11 @@ struct Login {
         .onChange(value=>{
             this.accountForm.account=value
         })
+        .onSubmit(()=>{
+          if(this.getFormValidate()){
+            this.login()
+          }
+        })
 
       // 密码框
       TextInput({ placeholder: '请输入密码' ,text:this.accountForm.password})
@@ -64,7 +90,11 @@ struct Login {
         .onChange(value=>{
           this.accountForm.password=value
         })
-
+        .onSubmit(()=>{
+          if(this.getFormValidate()){
+            this.login()
+          }
+        })
       // 登录按钮
       Button({ type: ButtonType.Capsule }) {
         Row() {
@@ -80,6 +110,9 @@ struct Login {
       .height(50)
       .margin({ top: 50 })
       .enabled(this.getFormValidate())
+      .onClick(()=>{
+        this.login()
+      })
     }
     .padding({ left: 32, right: 32 })
     .margin({ top: 40 })
