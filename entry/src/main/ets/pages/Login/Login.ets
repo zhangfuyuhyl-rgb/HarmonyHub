@@ -45,7 +45,7 @@ struct Login {
       AppStorage.Set<string>(TOKEN_KEY,token)
       new UserSettingClass(getContext(this)).setUserToken(token)
       router.replaceUrl({
-        url:'pages/Index'
+        url:'pages/Index/Index'
       })
     }catch (error){
       

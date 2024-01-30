@@ -5,7 +5,7 @@ import promptAction from '@ohos.promptAction'
 import router from '@ohos.router'
 import { ResponsesData } from '../models'
 
-//创建一个网络请求
+//创建一个网络请求，永远是第一步
 const httpRequest = http.createHttp()
 
 //支持get post put delete
@@ -26,6 +26,7 @@ async function requestHttp<T>(url:string="",method:http.RequestMethod=http.Reque
       }).join("&")//各字段中间以&连接
     }
   }
+
   //设置请求对象
   let config:http.HttpRequestOptions={
     method,
@@ -84,6 +85,7 @@ async function requestHttp<T>(url:string="",method:http.RequestMethod=http.Reque
   }
 }
 
+//导出静态方法，方便外部直接链式引用
 export class Request{
   static get<T>(url:string,data?:object):Promise<T>{
     return requestHttp<T>(url,http.RequestMethod.GET,data)
