@@ -1,18 +1,28 @@
 import promptAction from '@ohos.promptAction'
+import { getUserInfo } from '../../../api/user'
 import { WustCardItem,WUSTCard } from '../../../components'
+import { UserInfoModel,UserInfo} from '../../../models'
 @Preview//组件加上这个修饰符就可以预览了
 @Component
 struct My {
+  @State
+  userInfo:UserInfoModel=new UserInfoModel({} as UserInfo)
+  aboutToAppear(){
+    this.getUserInfo()
+  }
+  async getUserInfo(){
+    this.userInfo=await getUserInfo()
+  }
   build() {
     Column(){
       // 基本信息
       Column() {
-        Image($r("app.media.ic_avatar_driver"))
+        Image(this.userInfo.avatar||$r("app.media.ic_avatar_driver"))
           .width(67)
           .height(67)
           .borderRadius(34.5)
           .backgroundColor($r('app.color.white'))
-        Text("司机")
+        Text(this.userInfo.name)
           .fontSize(18)
           .fontWeight(600)
           .lineHeight(25)
@@ -21,8 +31,8 @@ struct My {
             bottom: 9
           })
           .fontColor($r('app.color.white'))
-        Text(`司机编号: 66666666`).fontSize(14).fontWeight(400).lineHeight(20).fontColor($r('app.color.white'))
-        Text(`手机号: 66666666`)
+        Text(`司机编号: ${this.userInfo.number}`).fontSize(14).fontWeight(400).lineHeight(20).fontColor($r('app.color.white'))
+        Text(`手机号: ${this.userInfo.phone}`)
           .fontSize(14)
           .fontWeight(400)
           .lineHeight(20)
