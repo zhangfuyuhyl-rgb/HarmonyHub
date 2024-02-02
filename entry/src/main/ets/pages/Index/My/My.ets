@@ -1,17 +1,33 @@
 import promptAction from '@ohos.promptAction'
-import { getUserInfo } from '../../../api/user'
+import { getUserInfo, getUserTaskInfo } from '../../../api/user'
 import { WustCardItem,WUSTCard } from '../../../components'
-import { UserInfoModel,UserInfo} from '../../../models'
+import { UserInfoModel,UserInfo, UserTaskInfoModel, UserTaskInfo, UserTaskInfoParamsModel, UserTaskInfoParams} from '../../../models'
 @Preview//组件加上这个修饰符就可以预览了
 @Component
 struct My {
   @State
   userInfo:UserInfoModel=new UserInfoModel({} as UserInfo)
+
+  @State
+  userTaskInfo:UserTaskInfoModel = new UserTaskInfoModel({} as UserTaskInfo)
+
+  queryTaskParams:UserTaskInfoParamsModel=new UserTaskInfoParamsModel({
+    year:new Date().getFullYear().toString(),
+    month:(new Date().getMonth()+1).toString()//小知识，直接获取的月份通常要比实际月份少一
+  })
+
   aboutToAppear(){
     this.getUserInfo()
+    this.getUserTaskInfo()
   }
+
+  //获取用户个人信息
   async getUserInfo(){
     this.userInfo=await getUserInfo()
+  }
+
+  async getUserTaskInfo(){
+    this.userTaskInfo=await getUserTaskInfo(this.queryTaskParams)
   }
   build() {
     Column(){
@@ -56,14 +72,15 @@ struct My {
         Text("- 本月任务 -").fontSize(14).fontColor($r('app.color.text_secondary')).lineHeight(20)
         Row() {
           Column() {
-            Text("1000").fontSize(18).fontColor($r('app.color.text_primary')).lineHeight(25).margin({
+            //因为创建对象时偷懒了，创建的是空对象，都是undefined所以无法确定taskAmounts的具体情况，只能用？.   否者会报错
+            Text(this.userTaskInfo.taskAmounts?.toString()).fontSize(18).fontColor($r('app.color.text_primary')).lineHeight(25).margin({
               bottom: 17
             })
             Text("任务总量").fontSize(12).fontColor($r('app.color.text_primary')).lineHeight(17)
           }.justifyContent(FlexAlign.SpaceAround).layoutWeight(1)
 
           Column() {
-            Text("1000")
+            Text(this.userTaskInfo.completedAmounts?.toString())
               .fontSize(18)
               .fontColor($r('app.color.text_primary'))
               .lineHeight(25)
@@ -72,7 +89,7 @@ struct My {
           }.justifyContent(FlexAlign.SpaceAround).layoutWeight(1)
 
           Column() {
-            Text("1000")
+            Text(this.userTaskInfo.transportMileage?.toString())
               .fontSize(18)
               .fontColor($r('app.color.text_primary'))
               .lineHeight(25)

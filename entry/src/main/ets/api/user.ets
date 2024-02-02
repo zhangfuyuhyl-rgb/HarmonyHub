@@ -1,5 +1,5 @@
 
-import { LoginFormModel, UserInfoModel } from '../models/user'
+import { LoginFormModel, UserInfoModel ,UserTaskInfoModel,UserTaskInfoParamsModel} from '../models/user'
 import { Request } from '../utils/request'
 
 //登录接口实现
@@ -11,4 +11,9 @@ export const login =(data:LoginFormModel)=>{
 
 export const getUserInfo =()=>{
   return Request.get<UserInfoModel>("/users")
+}
+
+//获取用户任务数据
+export const getUserTaskInfo=(data:UserTaskInfoParamsModel)=>{
+  return Request.get<UserTaskInfoModel>("/users/taskReport",data)
 }
