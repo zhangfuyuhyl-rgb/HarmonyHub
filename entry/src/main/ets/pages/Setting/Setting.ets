@@ -1,12 +1,13 @@
-import { WUSTCard } from '../../components/WustCard'
-import { WustCardItem } from '../../components/WustCardItem'
+import { WustCard,WustCardItem,WustNavBar } from '../../components'
+
 @Entry
 @Component
 struct Setting {
 
   build() {
     Column(){
-      WUSTCard(){
+      WustNavBar({title:'系统设置'})
+      WustCard(){
         WustCardItem({leftTitle:'更换手机',rightTitle:''})
         WustCardItem({leftTitle:'修改密码',rightTitle:''})
         WustCardItem({leftTitle:'消息通知设置',rightTitle:''})

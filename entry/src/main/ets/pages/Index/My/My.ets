@@ -1,7 +1,7 @@
 import promptAction from '@ohos.promptAction'
 import router from '@ohos.router'
 import { getUserInfo, getUserTaskInfo } from '../../../api/user'
-import { WustCardItem,WUSTCard } from '../../../components'
+import { WustCardItem,WustCard } from '../../../components'
 import { UserInfoModel,UserInfo, UserTaskInfoModel, UserTaskInfo, UserTaskInfoParamsModel, UserTaskInfoParams} from '../../../models'
 @Preview//组件加上这个修饰符就可以预览了
 @Component
@@ -106,7 +106,7 @@ struct My {
       .padding({ top: 13.5, bottom: 13.5 })
       .justifyContent(FlexAlign.SpaceBetween)
 
-      WUSTCard(){
+      WustCard(){
         WustCardItem({leftTitle:'车辆信息',rightTitle:""})
         WustCardItem({leftTitle:'任务数据',rightTitle:""})
         WustCardItem({leftTitle:'任务设置',rightTitle:"",showBottomBorder:false

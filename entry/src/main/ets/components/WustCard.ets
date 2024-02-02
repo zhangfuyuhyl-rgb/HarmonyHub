@@ -1,6 +1,6 @@
 @Preview
 @Component
-struct WUSTCard {
+struct WustCard {
 
   //自定义组件@Builder就可以看作是一个非常特殊的函数，所以这里就要设置一个接受函数的函数变量
   //又因为传入的自定义组件，所以这里的函数变量要用@BuilerParam修饰
@@ -28,4 +28,4 @@ struct WUSTCard {
   }
 }
 
-export {WUSTCard}
+export {WustCard}
