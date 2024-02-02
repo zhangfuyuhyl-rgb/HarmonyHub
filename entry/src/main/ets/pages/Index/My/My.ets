@@ -1,4 +1,5 @@
 import promptAction from '@ohos.promptAction'
+import router from '@ohos.router'
 import { getUserInfo, getUserTaskInfo } from '../../../api/user'
 import { WustCardItem,WUSTCard } from '../../../components'
 import { UserInfoModel,UserInfo, UserTaskInfoModel, UserTaskInfo, UserTaskInfoParamsModel, UserTaskInfoParams} from '../../../models'
@@ -110,7 +111,10 @@ struct My {
         WustCardItem({leftTitle:'任务数据',rightTitle:""})
         WustCardItem({leftTitle:'任务设置',rightTitle:"",showBottomBorder:false
         ,onRightClick:()=>{
-            promptAction.showToast({message:'还不错'})
+            //promptAction.showToast({message:'还不错'})
+            router.pushUrl({
+              url:"pages/Setting/Setting"
+            })
           }})
       }
 
