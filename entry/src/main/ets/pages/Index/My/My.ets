@@ -106,7 +106,7 @@ struct My {
       .padding({ top: 13.5, bottom: 13.5 })
       .justifyContent(FlexAlign.SpaceBetween)
 
-      WustCard(){
+       WustCard(){
         WustCardItem({leftTitle:'车辆信息',rightTitle:""})
         WustCardItem({leftTitle:'任务数据',rightTitle:""})
         WustCardItem({leftTitle:'任务设置',rightTitle:"",showBottomBorder:false
