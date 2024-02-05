@@ -1,6 +1,7 @@
 import { TOKEN_KEY } from '../../constants/token_key'
 import { TabClass } from '../../models'
 import My from './My/My'
+import TaskTabs from './Task/TaskTabs'
 PersistentStorage.PersistProp(TOKEN_KEY, "")
 @Entry
 @Component
@@ -45,7 +46,7 @@ getTabBar(item){
       ForEach(this.tabsData,(item:TabClass)=>{
         TabContent(){
             if(item.name==='task'){
-
+              TaskTabs()
             }else if(item.name==='message'){
 
             }else{
