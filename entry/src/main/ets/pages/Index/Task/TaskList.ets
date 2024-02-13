@@ -23,9 +23,9 @@ struct TaskList{
   build(){
     //小知识：List里面只能包裹ListItem
     List(){
-      ForEach(this.taskListData,()=>{
+      ForEach(this.taskListData,(item:TaskListItemModel)=>{
         ListItem(){
-          TaskItemCard()
+          TaskItemCard({taskItemData:item})
         }
       })
     }
