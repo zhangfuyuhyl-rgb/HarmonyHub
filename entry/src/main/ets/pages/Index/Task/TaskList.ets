@@ -1,6 +1,7 @@
 
 import {TaskListItemModel, TaskListParams, TaskListParamsModel,TaskTypeEnum} from '../../../models'
 import { getTaskList } from '../../../api'
+import TaskItemCard  from './TaskItemCard'
 @Component
 struct TaskList{
   @State
@@ -20,7 +21,14 @@ struct TaskList{
     this.taskListData=result.items
   }
   build(){
-    Text(JSON.stringify(this.taskListData))
+    //小知识：List里面只能包裹ListItem
+    List(){
+      ForEach(this.taskListData,()=>{
+        ListItem(){
+          TaskItemCard()
+        }
+      })
+    }
   }
 }
 
