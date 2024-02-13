@@ -1,4 +1,5 @@
 import {TabClass} from '../../../models'
+import TaskList from './TaskList'
 
 @Preview
 @Component
@@ -47,7 +48,8 @@ struct TaskTabs {
       Tabs(){
         ForEach(this.tabsData,(item:TabClass)=>{
           TabContent(){
-            Text(item.title)
+            TaskList()
+            //Text(item.title)
           }
           .tabBar(this.getTabBar(item))
         })
