@@ -4,6 +4,14 @@ import { TaskListItem, TaskListItemModel } from '../../../models/task'
 struct TaskItemCard {
 
   taskItemData:TaskListItemModel = new TaskListItemModel({} as TaskListItem)
+
+  //写成函数是为了方便后续添加其他的判断条件
+  getBtnEnable(){
+    if(this.taskItemData.enablePickUp) {
+      return true;
+    }
+    return false;
+  }
   build() {
     Column() {
       Row() {
@@ -57,10 +65,11 @@ struct TaskItemCard {
         }.alignItems(HorizontalAlign.Start)
 
         Button("提货", { type: ButtonType.Capsule })
-          .backgroundColor($r('app.color.primary'))
+          .backgroundColor(this.getBtnEnable()?$r('app.color.primary'):$r('app.color.primary_disabled'))
           .fontColor($r("app.color.white"))
           .fontSize(14)
           .height(32)
+          .enabled(this.getBtnEnable())
 
       }.justifyContent(FlexAlign.SpaceBetween).width('100%')
     }
