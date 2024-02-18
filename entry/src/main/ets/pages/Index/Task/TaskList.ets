@@ -3,6 +3,7 @@ import {TaskListItemModel, TaskListParams, TaskListParamsModel,TaskTypeEnum} fro
 import { getTaskList } from '../../../api'
 import TaskItemCard  from './TaskItemCard'
 import {WustLoading} from '../../../components'
+import promptAction from '@ohos.promptAction'
 @Component
 struct TaskList{
   @State
@@ -14,19 +15,38 @@ struct TaskList{
 
   @State
   taskListData:TaskListItemModel[]=[]
-  allPage:number=1
+  @State
+  refreshIng:boolean=false //控制下拉状态的变量（先用组件，然后发现缺东西了再来声明
+  allPage:number=1//总页数
 
   @State
   loading:boolean=false //是否在加载数据
   // aboutToAppear(){
   //   this.getTaskList()
   // }
-  async getTaskList(){
+  async getTaskList(append:boolean){
     const result=await getTaskList(this.queryParams)
-    //追加数据到数组后方
-    this.taskListData=this.taskListData.concat(result.items)
+    if(append){
+      //追加数据到数组后方
+      this.taskListData=this.taskListData.concat(result.items)
+    }else{
+      this.taskListData=result.items
+    }
+
     this.allPage=result.pages;//取到总页数
     this.queryParams.page++;//下一次请求的页码
+  }
+
+  //下拉刷新的方法（因为onstageChange中需要用到才来设置的）
+  async onRefresh(){
+    this.allPage=1//总页数也要回到第一页（避免初始化时没有获取到数据而出现无法判断的情况）
+    this.queryParams.page=1 //先将页码重置为1（第一页）
+    await this.getTaskList(false)//加上await可以实现只有加载完数据才关闭加载动画的效果
+    this.loading=false  //控制上拉加载（避免当全部数据加载完时，loading永远处于true状态）
+    this.refreshIng=false
+    promptAction.showToast({
+      message:'刷新成功'
+    })
   }
 
   @Builder
@@ -52,29 +72,38 @@ struct TaskList{
   }
 
   build(){
-    //小知识：List里面只能包裹ListItem
-    List(){
-      ForEach(this.taskListData,(item:TaskListItemModel)=>{
+    //下拉刷新需要refresh组件包裹，并且填入一个必填的参数(表示下拉状态）
+    //两个$$表示双向绑定
+    Refresh({refreshing:$$this.refreshIng}){
+      //小知识：List里面只能包裹ListItem
+      List(){
+        ForEach(this.taskListData,(item:TaskListItemModel)=>{
+          ListItem(){
+            TaskItemCard({taskItemData:item})
+          }
+        })
         ListItem(){
-          TaskItemCard({taskItemData:item})
+          //显示底部内容
+          this.getBottomDisplay()
+        }
+      }
+      .onReachEnd(async ()=>{
+        //进行上拉的分页加载
+        //30条数据，还没加载完的情况下可以继续加载，如果加载完了就不能再加了
+        if(this.allPage>=this.queryParams.page){
+          //此时可以发请求
+          //加上一个锁，避免前一次还未加载完数据，后一次的上拉又开始请求数据
+          if(!this.loading){
+            this.loading=true
+            await this.getTaskList(true)
+            this.loading=this.allPage<this.queryParams.page ?true:false //如果已经加载完最后一页，此时永久为true，永远处于加载状态
+          }
         }
       })
-      ListItem(){
-        //显示底部内容
-        this.getBottomDisplay()
-      }
-    }
-    .onReachEnd(async ()=>{
-      //进行上拉的分页加载
-      //30条数据，还没加载完的情况下可以继续加载，如果加载完了就不能再加了
-      if(this.allPage>=this.queryParams.page){
-        //此时可以发请求
-        //加上一个锁，避免前一次还未加载完数据，后一次的上拉又开始请求数据
-        if(!this.loading){
-          this.loading=true
-          await this.getTaskList()
-          this.loading=this.allPage<this.queryParams.page ?true:false //如果已经加载完最后一页，此时永久为true，永远处于加载状态
-        }
+    }.onStateChange(value=>{
+      if(value===RefreshStatus.Refresh){
+        //重新加载数据（第一页数据），覆盖原来数据（而上拉加载则是追加数据）
+        this.onRefresh()
       }
     })
   }
