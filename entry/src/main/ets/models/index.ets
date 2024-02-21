@@ -3,6 +3,7 @@ export * from './user'
 export * from './tab'
 export * from './task'
 export * from './router'
+export * from './task_detail'
 //统一的类型工具 用来处理所有的接口的返回类型
 export class ResponsesData<T>{
   code:number=0
@@ -11,3 +12,6 @@ export class ResponsesData<T>{
   //进阶写法
   data:T|null=null
 }
+
+//之所以用类，是因为深层更新需要用到new，
+//之所以通过接口再生成类，是因为直接用类需要一个一个的初始化变量，太麻烦了
