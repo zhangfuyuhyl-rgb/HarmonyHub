@@ -1,3 +1,4 @@
+import router from '@ohos.router';
 import { TaskListItem, TaskListItemModel } from '../../../models/task'
 @Preview
 @Component
@@ -5,12 +6,22 @@ struct TaskItemCard {
 
   taskItemData:TaskListItemModel = new TaskListItemModel({} as TaskListItem)
 
-  //写成函数是为了方便后续添加其他的判断条件
+  //获取按钮  写成函数是为了方便后续添加其他的判断条件
   getBtnEnable(){
     if(this.taskItemData.enablePickUp) {
       return true;
     }
     return false;
+  }
+
+  //去提货
+  toPickUp(){
+    router.pushUrl({
+      url:'pages/TaskDetail/TaskDetail',
+      params:{
+        id:this.taskItemData.id
+      }
+    })
   }
   build() {
     Column() {
@@ -70,6 +81,9 @@ struct TaskItemCard {
           .fontSize(14)
           .height(32)
           .enabled(this.getBtnEnable())
+          .onClick(()=>{
+            this.toPickUp()
+          })
 
       }.justifyContent(FlexAlign.SpaceBetween).width('100%')
     }
