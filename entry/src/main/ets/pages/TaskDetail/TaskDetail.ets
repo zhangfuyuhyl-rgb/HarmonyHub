@@ -89,6 +89,44 @@ struct TaskDetail {
 
   }
 
+  // 司机信息
+  @Builder
+  getDriverContent() {
+    Row() {
+      Text(`车牌号`).fontSize(14).fontColor($r('app.color.text_secondary'))
+        .lineHeight(20)
+      Text(this.taskDetailData.licensePlate).fontSize(14).fontColor($r('app.color.text_secondary'))
+    }.justifyContent(FlexAlign.SpaceBetween).width('100%').margin({
+      top: 14
+    })
+
+    Row() {
+      Text(`司机姓名`).fontSize(14).fontColor($r('app.color.text_secondary'))
+        .lineHeight(20)
+      Text(this.taskDetailData.driverName).fontSize(14).fontColor($r('app.color.text_secondary'))
+    }.justifyContent(FlexAlign.SpaceBetween).width('100%').margin({
+      top: 14
+    })
+  }
+  // 运输路线
+  @Builder
+  getTransLineContent() {
+    Row() {
+      Column() {
+        Text(this.taskDetailData.startProvince).fontSize(16).fontColor($r('app.color.text_primary')).lineHeight(22).fontWeight(600)
+        Text(this.taskDetailData.startCity).fontSize(14).lineHeight(22)
+      }.width(50)
+
+      Image($r("app.media.ic_right_arrow")).width(36).height(16)
+      Column() {
+        Text(this.taskDetailData.endProvince).fontSize(16).fontColor($r('app.color.text_primary')).lineHeight(22).fontWeight(600)
+        Text(this.taskDetailData.endCity).fontSize(14).lineHeight(22)
+      }.width(50)
+    }.justifyContent(FlexAlign.SpaceBetween).alignItems(VerticalAlign.Center).width('100%').padding({
+      left: 60,
+      right: 60
+    })
+  }
   build() {
     Column(){
       WustNavBar({title:'任务详情'})
@@ -98,11 +136,11 @@ struct TaskDetail {
           WustToggleCard({title:'基本信息'}){
             this.getBaseContent()
           }
-          WustToggleCard({title:'基本信息'}){
-            Text(JSON.stringify(this.taskDetailData))
+          WustToggleCard({title:'车辆信息'}){
+            this.getTransLineContent()
           }
-          WustToggleCard({title:'基本信息'}){
-            Text(JSON.stringify(this.taskDetailData))
+          WustToggleCard({title:'司机信息'}){
+            this.getDriverContent()
           }
         }
       }
