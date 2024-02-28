@@ -11,3 +11,5 @@ export * from './WustLoading'
 export * from './WustList'
 
 export * from './WustToggleCard'
+
+export * from './WustUpload'

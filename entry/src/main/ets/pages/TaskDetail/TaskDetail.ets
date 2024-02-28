@@ -1,6 +1,6 @@
 import router from '@ohos.router'
 import { getTaskDetail } from '../../api'
-import { WustNavBar,WustToggleCard} from '../../components'
+import { WustNavBar,WustToggleCard,WustUpload} from '../../components'
 import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo} from '../../models'
 @Entry
 @Component
@@ -127,6 +127,13 @@ struct TaskDetail {
       right: 60
     })
   }
+
+  //专门负责提货详情的结构
+  @Builder
+  getPickUpContent(){
+      WustUpload({title:"请拍照上传货品凭证"})
+      WustUpload({title:"请拍照上传货品照片"})
+  }
   build() {
     Column(){
       WustNavBar({title:'任务详情'})
@@ -141,6 +148,9 @@ struct TaskDetail {
           }
           WustToggleCard({title:'司机信息'}){
             this.getDriverContent()
+          }
+          WustToggleCard({title:'提货信息'}){
+            this.getPickUpContent()
           }
         }
       }
