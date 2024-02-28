@@ -1,6 +1,6 @@
 import router from '@ohos.router'
 import { getTaskDetail } from '../../api'
-import { WustNavBar } from '../../components'
+import { WustNavBar,WustToggleCard} from '../../components'
 import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo} from '../../models'
 @Entry
 @Component
@@ -21,7 +21,15 @@ struct TaskDetail {
   build() {
     Column(){
       WustNavBar({title:'任务详情'})
-      Text(JSON.stringify(this.taskDetailData))
+      WustToggleCard({title:'基本信息'}){
+        Text(JSON.stringify(this.taskDetailData))
+      }
+      WustToggleCard({title:'基本信息'}){
+        Text(JSON.stringify(this.taskDetailData))
+      }
+      WustToggleCard({title:'基本信息'}){
+        Text(JSON.stringify(this.taskDetailData))
+      }
     }
     .backgroundColor($r('app.color.background_page'))
     .height('100%')
