@@ -48,7 +48,10 @@ struct WustUpload {
           uri:`internal://cache/${addFolderName}/${tempFileName}`
         })
       })
-      uploadImage(getContext(this),files)
+     const images= await uploadImage(getContext(this),files)
+      AlertDialog.show({
+        message:JSON.stringify(images)
+      })
     }
   }
   build() {
