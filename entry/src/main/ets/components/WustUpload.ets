@@ -68,11 +68,17 @@ struct WustUpload {
       //渲染图片
       Flex({wrap:FlexWrap.Wrap}){//设置可换行的属性
           ForEach(this.upClass.images,(item:ImageList,index:number)=>{
-            Row(){
+            Stack({alignContent:Alignment.TopEnd}){
               Image(item.url)
                 .width(95)
                 .height(95)
                 .borderRadius(4)
+              Image($r('app.media.ic_btn_delete'))
+                .width(30)
+                .height(30)
+                .onClick(()=>{
+                  this.upClass.images=this.upClass.images.filter((_,i)=>i!==index)
+                })
             }
             .margin({
               right:15,
