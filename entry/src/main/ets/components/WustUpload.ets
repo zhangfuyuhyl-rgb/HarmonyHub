@@ -4,17 +4,21 @@ import util from '@ohos.util'
 import defaultAppManager from '@ohos.bundle.defaultAppManager'
 import request from '@ohos.request'
 import { uploadImage } from '../api/upload'
+import { ImageList } from '../models'
+
 @Preview
 @Component
 struct WustUpload {
   title:string=""
   maxNumber:number=3
+  @ObjectLink
+  upClass:WustLoadClass
   async selectImage(){
     const phonePicker=new picker.PhotoViewPicker();
     const result=await phonePicker.select({
       //特殊自定义类型一般都是在所引模块下的
       MIMEType:picker.PhotoViewMIMETypes.IMAGE_TYPE,
-      maxSelectNumber:this.maxNumber
+      maxSelectNumber:this.maxNumber-this.upClass.images.length//为了限制可选数量
     })
     //循环数组
     if(result.photoUris?.length){
@@ -49,9 +53,7 @@ struct WustUpload {
         })
       })
      const images= await uploadImage(getContext(this),files)
-      AlertDialog.show({
-        message:JSON.stringify(images)
-      })
+      this.upClass.images=this.upClass.images.concat(images) //连接图片（concat会合并两个数组并返回一个新的数组）
     }
   }
   build() {
@@ -63,23 +65,47 @@ struct WustUpload {
           top:16,
           bottom:16
         })
-      Row(){
-        Image($r('app.media.ic_add_img'))
-          .width(30)
-          .height(30)
+      //渲染图片
+      Flex({wrap:FlexWrap.Wrap}){//设置可换行的属性
+          ForEach(this.upClass.images,(item:ImageList,index:number)=>{
+            Row(){
+              Image(item.url)
+                .width(95)
+                .height(95)
+                .borderRadius(4)
+            }
+            .margin({
+              right:15,
+              bottom:10
+            })
+          })
+        //这个添加图片的显示，和当前的图片数量有关以及最大图片数量有关
+        if(this.maxNumber>this.upClass.images.length){
+          Row(){
+            Image($r('app.media.ic_add_img'))
+              .width(30)
+              .height(30)
+          }
+          .width(95)
+          .height(95)
+          .backgroundColor($r('app.color.gray_1'))
+          .borderRadius(4)
+          .justifyContent(FlexAlign.Center)
+          .onClick(()=>{
+            this.selectImage()
+          })
+        }
       }
-      .width(95)
-      .height(95)
-      .backgroundColor($r('app.color.gray_1'))
-      .borderRadius(4)
-      .justifyContent(FlexAlign.Center)
-      .onClick(()=>{
-          this.selectImage()
-      })
+
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
   }
 }
 
-export {WustUpload}
+@Observed
+class WustLoadClass{
+  images:ImageList[]=[]
+}
+
+export {WustUpload,WustLoadClass}
