@@ -3,6 +3,7 @@ import fs from '@ohos.file.fs' //用于操作文件
 import util from '@ohos.util'
 import defaultAppManager from '@ohos.bundle.defaultAppManager'
 import request from '@ohos.request'
+import { uploadImage } from '../api/upload'
 @Preview
 @Component
 struct WustUpload {
@@ -47,10 +48,7 @@ struct WustUpload {
           uri:`internal://cache/${addFolderName}/${tempFileName}`
         })
       })
-      AlertDialog.show({
-        message:JSON.stringify( files)
-      })
-
+      uploadImage(getContext(this),files)
     }
   }
   build() {
