@@ -1,10 +1,17 @@
 import router from '@ohos.router'
 import { getTaskDetail } from '../../api'
-import { WustLoadClass, WustNavBar,WustToggleCard,WustUpload} from '../../components'
+import { WustLoadClass, WustNavBar,WustToggleCard,WustUpload,WustLoading} from '../../components'
 import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo} from '../../models'
 @Entry
 @Component
 struct TaskDetail {
+  layer:CustomDialogController=new CustomDialogController({
+    alignment:DialogAlignment.Center,
+    autoCancel:false,
+    customStyle:true,
+    builder:WustLoading({loadingText:"数据加载中"})
+  })
+
   scroll:Scroller=new Scroller() //属于外力控制
 
   @State
@@ -40,12 +47,14 @@ struct TaskDetail {
     this.taskDetailData.cargoPictureList.every(item=>!!item.url)
   }
   async getTaskDetail(id:string){
+    this.layer.open()
      this.taskDetailData = await getTaskDetail(id)
      //将获取到的详情数据更新到子组件class上
      //接口问题，因为空数据时会返回null，使用短路表达式防止报错
     //父传子，通过obsert影响子组件重新渲染
     this.cargoPickUpClass.images=this.taskDetailData.cargoPickUpPictureList || []
     this.cargoClass.images=this.taskDetailData.cargoPictureList || []
+    this.layer.close()
   }
 
   @Builder

@@ -5,12 +5,20 @@ import defaultAppManager from '@ohos.bundle.defaultAppManager'
 import request from '@ohos.request'
 import { uploadImage } from '../api/upload'
 import { ImageList } from '../models'
+import {WustLoading} from './WustLoading'
 
 @Preview
 @Component
 struct WustUpload {
   title:string=""
   maxNumber:number=3
+  layer:CustomDialogController=new CustomDialogController({
+    alignment:DialogAlignment.Center,
+    autoCancel:false,
+    customStyle:true,
+    builder:WustLoading({loadingText:"图片上传中"})
+  })
+
   @ObjectLink
   upClass:WustLoadClass
   async selectImage(){
@@ -22,6 +30,8 @@ struct WustUpload {
     })
     //循环数组
     if(result.photoUris?.length){
+      this.layer.open()
+
       //在cache目录下新建一个自己的目录
       const addFolderName="xiaozhang"
       //沙箱路径可以通过上下文获取
@@ -54,6 +64,7 @@ struct WustUpload {
       })
      const images= await uploadImage(getContext(this),files)
       this.upClass.images=this.upClass.images.concat(images) //连接图片（concat会合并两个数组并返回一个新的数组）
+      this.layer.close()
     }
   }
   build() {
