@@ -10,14 +10,42 @@ struct TaskDetail {
   @State
   taskDetailData:TaskDetailInfoModel =new TaskDetailInfoModel({} as TaskDetailInfo)
 
+  @State
+  @Watch("updateCargoPickUp")//利用watch监听实现子组件对父组件的影响（子传父）
+  cargoPickUpClass:WustLoadClass=new WustLoadClass() //提货凭证
+  @State
+  @Watch("updateCargo")
+  cargoClass:WustLoadClass=new WustLoadClass() //提货照片
+
   aboutToAppear(){
     const params=router.getParams() as CommonRouterParams
     if(params && params.id){
       this.getTaskDetail(params.id)
     }
   }
+  //子传父
+  updateCargoPickUp(){
+      this.taskDetailData.cargoPickUpPictureList=this.cargoPickUpClass.images
+  }
+
+  updateCargo(){
+      this.taskDetailData.cargoPictureList=this.cargoClass.images
+  }
+
+  //获取提货的状态
+  getPickUpState(){
+    return this.taskDetailData.cargoPickUpPictureList?.length>0&&
+    this.taskDetailData.cargoPictureList?.length >0&&
+    this.taskDetailData.cargoPickUpPictureList.every(item=>!!item.url )&&//every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
+    this.taskDetailData.cargoPictureList.every(item=>!!item.url)
+  }
   async getTaskDetail(id:string){
      this.taskDetailData = await getTaskDetail(id)
+     //将获取到的详情数据更新到子组件class上
+     //接口问题，因为空数据时会返回null，使用短路表达式防止报错
+    //父传子，通过obsert影响子组件重新渲染
+    this.cargoPickUpClass.images=this.taskDetailData.cargoPickUpPictureList || []
+    this.cargoClass.images=this.taskDetailData.cargoPictureList || []
   }
 
   @Builder
@@ -131,8 +159,8 @@ struct TaskDetail {
   //专门负责提货详情的结构
   @Builder
   getPickUpContent(){
-      WustUpload({title:"请拍照上传货品凭证",upClass:new WustLoadClass()})
-      WustUpload({title:"请拍照上传货品照片",upClass:new WustLoadClass()})
+      WustUpload({title:"请拍照上传货品凭证",upClass:this.cargoPickUpClass}) //虽然upClass在组件中是直接接口获取的，这里这个赋值操作是为了双向绑定，也是为了回显
+      WustUpload({title:"请拍照上传货品照片",upClass:this.cargoClass})
   }
   // 底部按钮结构
   @Builder
@@ -146,11 +174,12 @@ struct TaskDetail {
         .height(50)
         .width(125)
       Button("提货", { type: ButtonType.Capsule })
-        .backgroundColor($r('app.color.primary_disabled'))
+        .backgroundColor(this.getPickUpState()?$r('app.color.primary'):$r('app.color.primary_disabled'))
         .fontColor($r('app.color.white'))
         .height(50)
         .flexGrow(1)
         .margin({ left: 13 })
+        .enabled(this.getPickUpState())
     }
     .width('100%')
     .padding({ left: 15, right: 15 })
