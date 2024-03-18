@@ -28,10 +28,10 @@ struct TaskList{
   async getTaskList(append:boolean){
     const result=await getTaskList(this.queryParams)
     if(append){
-      //追加数据到数组后方
-      this.taskListData=this.taskListData.concat(result.items)
+      //追加数据到数组后方，这里的短路表达式是防止result.items这个本来应该是数组类型，结果后端返回的是null，导致程序崩溃
+      this.taskListData=this.taskListData.concat(result.items||[])
     }else{
-      this.taskListData=result.items
+      this.taskListData=result.items||[]
     }
 
     this.allPage=result.pages;//取到总页数
@@ -115,7 +115,8 @@ struct TaskList{
   }
 
   build(){
-    WustList({
+    Column(){
+      WustList({
         //数据源
         dataSource:$taskListData,
         //是否结束
@@ -132,7 +133,10 @@ struct TaskList{
         renderItem:this.renderItem,
         loadingText:"疯狂加载中",
         finishText:"没啦没啦"
-    })
+      })
+    }
+    .height('100%')
+
   }
 
 }

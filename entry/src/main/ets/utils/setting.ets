@@ -39,7 +39,7 @@ export class UserSettingClass{
   //读取token值
   async getUserToken():Promise<string>{
     const adStore = await this.getStore()
-   return await adStore.get(TOKEN_KEY,"") as string
+    return await adStore.get(TOKEN_KEY,"") as string
   }
 
   //设置token到首选项

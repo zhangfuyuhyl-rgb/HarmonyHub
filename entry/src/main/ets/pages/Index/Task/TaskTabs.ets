@@ -1,4 +1,4 @@
-import {TabClass} from '../../../models'
+import {TabClass, TaskListParams, TaskListParamsModel, TaskTypeEnum} from '../../../models'
 import TaskList from './TaskList'
 
 @Preview
@@ -48,8 +48,19 @@ struct TaskTabs {
       Tabs(){
         ForEach(this.tabsData,(item:TabClass)=>{
           TabContent(){
-            TaskList()
-            //Text(item.title)
+            if(item.name==='waiting'){
+              //待提货
+              TaskList()
+            }else if(item.name==='line'){
+              //在途（整体页面逻辑和在提货一致，仅仅只是请求数据的一个参数不同，于是考虑复用组件）
+              TaskList({queryParams:new TaskListParamsModel({
+                page:1,
+                pageSize:5,
+                status:TaskTypeEnum.Line
+              } as TaskListParams)})//类型断言成interface
+            }else{
+
+            }
           }
           .tabBar(this.getTabBar(item))
         })

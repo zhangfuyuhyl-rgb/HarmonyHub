@@ -1,7 +1,8 @@
 import router from '@ohos.router'
-import { getTaskDetail } from '../../api'
+import promptAction from '@ohos.promptAction'
+import { getTaskDetail, pickUp } from '../../api'
 import { WustLoadClass, WustNavBar,WustToggleCard,WustUpload,WustLoading} from '../../components'
-import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo} from '../../models'
+import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo, PickUpParamsModel} from '../../models'
 @Entry
 @Component
 struct TaskDetail {
@@ -57,6 +58,19 @@ struct TaskDetail {
     this.layer.close()
   }
 
+  //提货方法
+  async btnPickUp(){
+    await pickUp(new PickUpParamsModel({
+      id:this.taskDetailData.id,
+      cargoPictureList:this.taskDetailData.cargoPictureList,
+      cargoPickUpPictureList:this.taskDetailData.cargoPickUpPictureList
+    }))
+    promptAction.showToast({
+      message:"提货成功"
+    })
+    //重新加载一下数据即可,后续会处理
+    this.getTaskDetail(this.taskDetailData.id)
+  }
   @Builder
   getBaseContentItem(item: BaseBuilderClass) {
     Row() {
@@ -189,6 +203,9 @@ struct TaskDetail {
         .flexGrow(1)
         .margin({ left: 13 })
         .enabled(this.getPickUpState())
+        .onClick(()=>{
+          this.btnPickUp()
+        })
     }
     .width('100%')
     .padding({ left: 15, right: 15 })

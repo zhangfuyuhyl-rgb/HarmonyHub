@@ -1,5 +1,5 @@
 import router from '@ohos.router';
-import { TaskListItem, TaskListItemModel } from '../../../models/task'
+import { TaskListItem, TaskListItemModel, TaskTypeEnum } from '../../../models/task'
 @Preview
 @Component
 struct TaskItemCard {
@@ -8,10 +8,34 @@ struct TaskItemCard {
 
   //获取按钮  写成函数是为了方便后续添加其他的判断条件
   getBtnEnable(){
+    //有一个可提货的情况
     if(this.taskItemData.enablePickUp) {
       return true;
     }
+    //在途和回车登记（因为前面已经限制过只能有一个待提货，所以这里只会有一个在途或者回车登记）
+    const value=this.taskItemData.status.toString()
+    switch(value){
+      case TaskTypeEnum.Line.toString():
+      case TaskTypeEnum.Delivered.toString():
+        return true
+    }
     return false;
+  }
+
+  //获取按钮显示的文本
+  getBtnText(){
+    //接口文档写的是string，但实际返回的是number
+    const value=this.taskItemData.status.toString()
+    switch(value){
+      case TaskTypeEnum.Waiting.toString():
+      return "提货"
+      case TaskTypeEnum.Line.toString():
+        return "交货"
+      case TaskTypeEnum.Delivered.toString():
+        return "回车登记"
+      default:
+        return ""
+    }
   }
 
   //去提货
@@ -75,7 +99,7 @@ struct TaskItemCard {
           Text(this.taskItemData.planDepartureTime).fontSize(14).fontColor($r('app.color.text_secondary')).margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start)
 
-        Button("提货", { type: ButtonType.Capsule })
+        Button(this.getBtnText(), { type: ButtonType.Capsule })
           .backgroundColor(this.getBtnEnable()?$r('app.color.primary'):$r('app.color.primary_disabled'))
           .fontColor($r("app.color.white"))
           .fontSize(14)

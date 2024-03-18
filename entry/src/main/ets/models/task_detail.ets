@@ -1,4 +1,5 @@
 /** 响应数据，响应数据 */
+import { ImageList } from './common'
 export interface TaskDetailInfo {
   /** 实际到达时间 */
   actualArrivalTime: string;
@@ -73,11 +74,6 @@ export interface ExceptionList {
   [property: string]: any;
 }
 
-export interface ImageList {
-  /** 图片url */
-  url: string;
-  [property: string]: any;
-}
 export class TaskDetailInfoModel implements TaskDetailInfo {
   actualArrivalTime: string = ''
   actualDepartureTime: string = ''
@@ -154,10 +150,4 @@ export class ExceptionListModel implements ExceptionList {
     this.handleResult = model.handleResult
   }
 }
-export class ImageListModel implements ImageList {
-  url: string = ''
 
-  constructor(model: ImageList) {
-    this.url = model.url
-  }
-}

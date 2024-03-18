@@ -136,7 +136,8 @@ export class TaskListItemModel implements TaskListItem {
 
 //枚举类型 和请求接口中的值是对应的
 export enum TaskTypeEnum{
-  Waiting=1,
-  Line=2,
+  Waiting=1,//带提货
+  Line=2,//待交货
+  Delivered=4,//已交货
   Finish=6
 }
