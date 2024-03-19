@@ -59,6 +59,14 @@ struct TaskDetail {
     this.taskDetailData.cargoPickUpPictureList.every(item=>!!item.url )&&//every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
     this.taskDetailData.cargoPictureList.every(item=>!!item.url)
   }
+
+  //获取交货按钮状态
+  getDeliverState(){
+    return this.taskDetailData.deliverPictureList?.length>0&&
+    this.taskDetailData.certificatePictureList?.length >0&&
+    this.taskDetailData.deliverPictureList.every(item=>!!item.url )&&//every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
+    this.taskDetailData.certificatePictureList.every(item=>!!item.url)
+  }
   async getTaskDetail(id:string){
     this.layer.open()
      this.taskDetailData = await getTaskDetail(id)
@@ -242,7 +250,7 @@ struct TaskDetail {
           .flexGrow(1)
           .margin({ left: 13 })
           .backgroundColor(this.getPickUpState() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
-          .enabled(this.getPickUpState())
+          .enabled(this.getDeliverState())
       }
 
     }
