@@ -283,6 +283,14 @@ struct TaskDetail {
             .width('80%')
             .backgroundColor($r('app.color.primary'))
             .fontColor($r('app.color.white'))
+            .onClick(()=>{
+              router.pushUrl({
+                url:"pages/CarRecord/CarRecord",
+                params:{
+                  id:this.taskDetailData.id
+                }
+              })
+            })
         }
         .width('100%')
         .justifyContent(FlexAlign.Center)
