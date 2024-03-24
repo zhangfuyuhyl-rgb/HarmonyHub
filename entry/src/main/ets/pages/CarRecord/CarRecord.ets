@@ -1,4 +1,4 @@
-import { WustCard, WustCardItem, WustNavBar } from '../../components'
+import { WustCard, WustCardItem, WustNavBar,WustCheckBox } from '../../components'
 @Entry
 @Component
 struct CarRecord {
@@ -9,6 +9,10 @@ struct CarRecord {
         WustCardItem({leftTitle:'出车时间',rightTitle:'2022.05.04 13:00',showRightIcon:false})
         WustCardItem({leftTitle:'回车时间',rightTitle:'请选择',showBottomBorder:false})
       }
+      //三个的组件
+      WustCheckBox({title:'车辆违章',value:false})
+      WustCheckBox({title:'车辆故障',value:false})
+      WustCheckBox({title:'车辆事故',value:false})
       Row(){
         Button("交车")
           .height(50)

@@ -13,3 +13,5 @@ export * from './WustList'
 export * from './WustToggleCard'
 
 export * from './WustUpload'
+
+export * from './WustCheckBox'
