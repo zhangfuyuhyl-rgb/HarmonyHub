@@ -1,8 +1,8 @@
 import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
-import { getTaskDetail, pickUp } from '../../api'
+import { getTaskDetail, pickUp,deliver} from '../../api'
 import { WustLoadClass, WustNavBar,WustToggleCard,WustUpload,WustLoading} from '../../components'
-import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo, PickUpParamsModel, TaskTypeEnum} from '../../models'
+import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo, PickUpParamsModel, TaskTypeEnum, DeliverParamsTypeModel} from '../../models'
 @Entry
 @Component
 struct TaskDetail {
@@ -92,6 +92,19 @@ struct TaskDetail {
       message:"提货成功"
     })
     //重新加载一下数据即可,后续会处理
+    this.getTaskDetail(this.taskDetailData.id)
+  }
+  //交货方法
+  async btnDeliver(){
+    await deliver(new DeliverParamsTypeModel({
+      id:this.taskDetailData.id,
+      certificatePictureList:this.taskDetailData.certificatePictureList,
+      deliverPictureList:this.taskDetailData.deliverPictureList
+    }))
+    promptAction.showToast({
+      message:"交货成功"
+    })
+    //
     this.getTaskDetail(this.taskDetailData.id)
   }
   @Builder
@@ -251,6 +264,9 @@ struct TaskDetail {
           .margin({ left: 13 })
           .backgroundColor(this.getPickUpState() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .enabled(this.getDeliverState())
+          .onClick(()=>{
+            this.btnDeliver()
+          })
       }
 
     }

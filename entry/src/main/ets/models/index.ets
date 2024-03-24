@@ -6,6 +6,7 @@ export * from './router'
 export * from './task_detail'
 export * from './common'
 export * from './pick_up'
+export * from './deliver'
 //统一的类型工具 用来处理所有的接口的返回类型
 export class ResponsesData<T>{
   code:number=0
