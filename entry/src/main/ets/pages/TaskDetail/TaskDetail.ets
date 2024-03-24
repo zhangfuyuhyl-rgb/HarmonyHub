@@ -268,6 +268,17 @@ struct TaskDetail {
             this.btnDeliver()
           })
       }
+      else if(this.taskDetailData.status===TaskTypeEnum.Delivered){
+        Row(){
+          Button("回车登记")
+            .height(50)
+            .width('80%')
+            .backgroundColor($r('app.color.primary'))
+            .fontColor($r('app.color.white'))
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+      }
 
     }
     .width('100%')
@@ -294,12 +305,16 @@ struct TaskDetail {
           WustToggleCard({title:'司机信息'}){
             this.getDriverContent()
           }
-          if(this.taskDetailData.status===TaskTypeEnum.Waiting){
+          if(this.taskDetailData.status===TaskTypeEnum.Waiting||
+             this.taskDetailData.status===TaskTypeEnum.Delivered//这个和下面那个都是为了在已完成这里复用组件显示提交货信息
+          ){
             WustToggleCard({title:'提货信息'}){
               this.getPickUpContent()
             }
           }
-          if(this.taskDetailData.status===TaskTypeEnum.Line){
+          if(this.taskDetailData.status===TaskTypeEnum.Line||
+             this.taskDetailData.status===TaskTypeEnum.Delivered
+          ){
             WustToggleCard({title:'交货信息'}){
               this.getDeliveredContent()
             }
