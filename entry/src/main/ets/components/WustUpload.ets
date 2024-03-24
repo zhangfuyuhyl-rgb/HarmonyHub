@@ -10,6 +10,8 @@ import {WustLoading} from './WustLoading'
 @Preview
 @Component
 struct WustUpload {
+  @Prop
+  canUpload:boolean=true//默认可以上传
   title:string=""
   maxNumber:number=3
   layer:CustomDialogController=new CustomDialogController({
@@ -84,12 +86,14 @@ struct WustUpload {
                 .width(95)
                 .height(95)
                 .borderRadius(4)
-              Image($r('app.media.ic_btn_delete'))
-                .width(30)
-                .height(30)
-                .onClick(()=>{
-                  this.upClass.images=this.upClass.images.filter((_,i)=>i!==index)
-                })
+              if(this.canUpload){
+                Image($r('app.media.ic_btn_delete'))
+                  .width(30)
+                  .height(30)
+                  .onClick(()=>{
+                    this.upClass.images=this.upClass.images.filter((_,i)=>i!==index)
+                  })
+              }
             }
             .margin({
               right:15,
@@ -97,7 +101,7 @@ struct WustUpload {
             })
           })
         //这个添加图片的显示，和当前的图片数量有关以及最大图片数量有关
-        if(this.maxNumber>this.upClass.images.length){
+        if(this.maxNumber>this.upClass.images.length&&this.canUpload){
           Row(){
             Image($r('app.media.ic_add_img'))
               .width(30)
