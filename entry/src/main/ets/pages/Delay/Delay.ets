@@ -9,6 +9,8 @@ struct Delay {
   @State
   delayForm:DelayParamsTypeModel=new DelayParamsTypeModel({} as DelayParamsType)
 
+  maxSizeNumber:number=50
+
   dataTimePicker:CustomDialogController=new CustomDialogController({
     builder:WustDataTimePicker({onFinish:(value:string)=>{
       this.delayForm.delayTime=value
@@ -33,14 +35,20 @@ struct Delay {
           onRightClick:()=>{
             this.dataTimePicker.open()
         }})
-        TextArea({placeholder:'请输入延迟提货原因'})
+        TextArea({placeholder:'请输入延迟提货原因',text:this.delayForm.delayReason})
           .height(130)
           .borderRadius(8)
           .backgroundColor($r('app.color.background_page'))
           .margin({
             top:20
           })
-        Text("0/50")
+          .onChange((value)=>{
+            if(value.length<=this.maxSizeNumber){
+              //控制长度
+              this.delayForm.delayReason=value
+            }
+          })
+        Text(`${this.delayForm.delayReason?.length||0}/${this.maxSizeNumber}`)
           .fontColor($r('app.color.text_secondary'))
           .textAlign(TextAlign.End)
           .width('100%')
