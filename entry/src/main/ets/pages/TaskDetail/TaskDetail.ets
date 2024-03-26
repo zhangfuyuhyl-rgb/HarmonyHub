@@ -247,6 +247,11 @@ struct TaskDetail {
           .fontSize(16)
           .height(50)
           .width(125)
+          .onClick(()=>{
+            router.pushUrl({
+              url:'pages/Delay/Delay'
+            })
+          })
         Button("提货", { type: ButtonType.Capsule })
           .backgroundColor(this.getPickUpState()?$r('app.color.primary'):$r('app.color.primary_disabled'))
           .fontColor($r('app.color.white'))
