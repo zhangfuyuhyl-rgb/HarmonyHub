@@ -17,3 +17,5 @@ export * from './WustUpload'
 export * from './WustCheckBox'
 
 export * from './WustDataTimePicker'
+
+export * from './WustPreview'

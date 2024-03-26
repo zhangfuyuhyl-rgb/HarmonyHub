@@ -6,6 +6,7 @@ import request from '@ohos.request'
 import { uploadImage } from '../api/upload'
 import { ImageList } from '../models'
 import {WustLoading} from './WustLoading'
+import {WustPreview} from './WustPreview'
 
 @Preview
 @Component
@@ -14,6 +15,11 @@ struct WustUpload {
   canUpload:boolean=true//默认可以上传
   title:string=""
   maxNumber:number=3
+
+  @State
+  list:string[]=[]
+  @State
+  index:number=-1
   layer:CustomDialogController=new CustomDialogController({
     alignment:DialogAlignment.Center,
     autoCancel:false,
@@ -21,6 +27,15 @@ struct WustUpload {
     builder:WustLoading({loadingText:"图片上传中"})
   })
 
+  preview:CustomDialogController =new CustomDialogController({
+    autoCancel:false,
+    customStyle:true,
+    alignment:DialogAlignment.Center,
+    builder:WustPreview({
+      urls:this.list,
+      selectIndex:this.index
+    })
+  })
   @ObjectLink
   upClass:WustLoadClass
   async selectImage(){
@@ -86,6 +101,12 @@ struct WustUpload {
                 .width(95)
                 .height(95)
                 .borderRadius(4)
+                .onClick(()=>{
+                  //字符串数组
+                  this.list=this.upClass.images.map(item=>item.url)
+                  this.index=index
+                  this.preview.open()//弹出预览
+                })
               if(this.canUpload){
                 Image($r('app.media.ic_btn_delete'))
                   .width(30)
