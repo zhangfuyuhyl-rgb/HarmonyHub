@@ -26,6 +26,9 @@ struct Delay {
       this.delayForm.id=params.id
     }
   }
+  getBtnEnable(){
+    return !!(this.delayForm.id&&this.delayForm.delayTime&&this.delayForm.delayReason)
+  }
   build() {
     Column(){
       WustNavBar({title:"延迟收货"})
@@ -61,7 +64,8 @@ struct Delay {
         Row(){
           Button("提交").width(207)
             .height(50)
-            .backgroundColor($r('app.color.primary_disabled'))
+            .enabled(this.getBtnEnable())
+            .backgroundColor(this.delayForm?$r('app.color.primary'):$r('app.color.primary_disabled'))
         }
         .padding({
           top:20,
