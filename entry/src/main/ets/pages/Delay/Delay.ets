@@ -1,13 +1,26 @@
+import router from '@ohos.router'
 import { WustCard, WustCardItem, WustNavBar } from '../../components'
+import { CommonRouterParams, DelayParamsType, DelayParamsTypeModel } from '../../models'
 @Entry
 @Component
 struct Delay {
+  @State
+  oldTime:string=""
+  @State
+  delayForm:DelayParamsTypeModel=new DelayParamsTypeModel({} as DelayParamsType)
+  aboutToAppear(){
+   const params=router.getParams() as CommonRouterParams
+    if(params && params.oldTime){
+      this.oldTime=params.oldTime
+      this.delayForm.id=params.id
+    }
+  }
   build() {
     Column(){
       WustNavBar({title:"延迟收货"})
       WustCard(){
-        WustCardItem({leftTitle:"原定时间",rightTitle:"2022-10-22 14:25",showRightIcon:false})
-        WustCardItem({leftTitle:"延迟时间",rightTitle:""})
+        WustCardItem({leftTitle:"原定时间",rightTitle:this.oldTime,showRightIcon:false})
+        WustCardItem({leftTitle:"延迟时间",rightTitle:this.delayForm.delayTime||"不超过两个小时"})
         TextArea({placeholder:'请输入延迟提货原因'})
           .height(130)
           .borderRadius(8)

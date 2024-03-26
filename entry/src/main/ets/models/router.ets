@@ -3,4 +3,5 @@
 //所以这里统一路由传参的的变量类型
 export class CommonRouterParams{
   id?:string=""
+  oldTime?:string=""
 }

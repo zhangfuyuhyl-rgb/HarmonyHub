@@ -249,7 +249,11 @@ struct TaskDetail {
           .width(125)
           .onClick(()=>{
             router.pushUrl({
-              url:'pages/Delay/Delay'
+              url:'pages/Delay/Delay',
+              params:{
+                id:this.taskDetailData.id,
+                oldTime:this.taskDetailData.planDepartureTime
+              }
             })
           })
         Button("提货", { type: ButtonType.Capsule })
