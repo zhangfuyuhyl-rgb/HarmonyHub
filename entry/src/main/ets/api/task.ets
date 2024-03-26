@@ -1,5 +1,5 @@
 import {Request} from '../utils'
-import {CarRecordTypeModel, DeliverParamsTypeModel, PickUpParamsModel, TaskDetailInfoModel, TaskListDataModel,TaskListParamsModel} from '../models'
+import {CarRecordTypeModel, DelayParamsTypeModel, DeliverParamsTypeModel, PickUpParamsModel, TaskDetailInfoModel, TaskListDataModel,TaskListParamsModel} from '../models'
 
 //类型传值时，既可以用interface，也可以用class
 export const getTaskList= (params:TaskListParamsModel)=>{
@@ -22,4 +22,8 @@ export const deliver =(data:DeliverParamsTypeModel)=>{
 //回车登记
 export const carRecord =(data:CarRecordTypeModel)=>{
   return Request.post<null>("/tasks/truckRegistration",data)
+}
+//延迟提货
+export const delay=(data:DelayParamsTypeModel)=>{
+  return Request.put<null>("/tasks/delay",data)
 }

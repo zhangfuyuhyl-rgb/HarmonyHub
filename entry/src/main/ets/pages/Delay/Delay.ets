@@ -1,6 +1,8 @@
 import router from '@ohos.router'
 import { WustCard, WustCardItem, WustNavBar,WustDataTimePicker } from '../../components'
 import { CommonRouterParams, DelayParamsType, DelayParamsTypeModel } from '../../models'
+import {delay} from '../../api'
+import promptAction from '@ohos.promptAction'
 @Entry
 @Component
 struct Delay {
@@ -28,6 +30,14 @@ struct Delay {
   }
   getBtnEnable(){
     return !!(this.delayForm.id&&this.delayForm.delayTime&&this.delayForm.delayReason)
+  }
+  async btnDelay(){
+      await delay(this.delayForm)
+      promptAction.showToast({
+        message:'延迟提货成功',
+        duration:3000
+      })
+    router.back()
   }
   build() {
     Column(){
@@ -66,6 +76,9 @@ struct Delay {
             .height(50)
             .enabled(this.getBtnEnable())
             .backgroundColor(this.delayForm?$r('app.color.primary'):$r('app.color.primary_disabled'))
+            .onClick(()=>{
+              this.btnDelay()
+            })
         }
         .padding({
           top:20,
