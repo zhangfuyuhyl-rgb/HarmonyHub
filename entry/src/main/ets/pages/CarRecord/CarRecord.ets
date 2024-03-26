@@ -1,13 +1,28 @@
-import { WustCard, WustCardItem, WustNavBar,WustCheckBox } from '../../components'
+import promptAction from '@ohos.promptAction'
+import { WustCard, WustCardItem, WustNavBar,WustCheckBox ,WustDataTimePicker} from '../../components'
 @Entry
 @Component
 struct CarRecord {
+  dataTimePicker:CustomDialogController = new CustomDialogController({
+    autoCancel:false,
+    customStyle:true,
+    alignment:DialogAlignment.Bottom,
+    builder:WustDataTimePicker({
+      onFinish:(value)=>{
+        promptAction.showToast({message:value})
+      }
+    })
+  })
   build() {
     Column(){
       WustNavBar({title:"回车登记"})
       WustCard(){
         WustCardItem({leftTitle:'出车时间',rightTitle:'2022.05.04 13:00',showRightIcon:false})
-        WustCardItem({leftTitle:'回车时间',rightTitle:'请选择',showBottomBorder:false})
+        WustCardItem({leftTitle:'回车时间',rightTitle:'请选择',showBottomBorder:false,
+          onRightClick:()=>{
+            this.dataTimePicker.open()
+          }
+        })
       }
       //三个的组件
       WustCheckBox({title:'车辆违章',value:false})
