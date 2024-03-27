@@ -1,4 +1,5 @@
 
+import router from '@ohos.router'
 import { WustCard, WustCardItem, WustDataTimePicker, WustLoadClass, WustNavBar, WustSelectCard, WustUpload } from '../../components'
 import { ExceptionParamsType, ExceptionParamsTypeModel } from '../../models'
 @Entry
@@ -76,7 +77,13 @@ struct ExceptionReport {
             this.dataTimePicker.open()
           }
         })
-        WustCardItem({ leftTitle: '上报位置', rightTitle: '请选择' })
+        WustCardItem({ leftTitle: '上报位置', rightTitle: '请选择',
+          onRightClick:()=>{
+            router.pushUrl({
+              url:"pages/SelectLocation/SelectLocation"
+            })
+          }
+        })
         WustCardItem({ leftTitle: '异常类型', rightTitle:this.exceptionForm.exceptionType|| '请选择' ,
           onRightClick:()=>{
             this.typeDialog.open()

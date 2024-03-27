@@ -7,6 +7,7 @@
     "pages/TaskDetail/TaskDetail",
     "pages/CarRecord/CarRecord",
     "pages/Delay/Delay",
-    "pages/ExcepitionReport/ExceptionReport"
+    "pages/ExcepitionReport/ExceptionReport",
+    "pages/SelectLocation/SelectLocation"
   ]
 }
