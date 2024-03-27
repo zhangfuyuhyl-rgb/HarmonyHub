@@ -1,0 +1,64 @@
+@Preview
+@CustomDialog
+@Component
+struct WustSelectCard {
+  controller:CustomDialogController
+  title:string="请选择"
+  buttonText:string="确定"
+  showClose:boolean=true
+  showButton:boolean=true
+  confirm:()=>void=()=>{}
+ @BuilderParam
+ cardContent:()=>void  //被这个修饰的函数必须用builder修饰的函数初始化 但实际传值时可以用普通函数初始化
+  build() {
+    Column(){
+      Row(){
+        Text(this.title)
+          .fontSize(16)
+          .fontColor($r('app.color.text_primary'))
+        if(this.showClose){
+          Image($r('app.media.ic_btn_close'))
+            .width(13)
+            .height(13)
+            .onClick(()=>{
+              this.controller.close()
+            })
+        }
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.SpaceBetween)
+      .alignItems(VerticalAlign.Center)
+      .height(60)
+
+      //插槽内容
+      if(this.cardContent){
+        this.cardContent()
+      }
+      Row(){
+        Button(this.buttonText)
+          .backgroundColor($r('app.color.primary'))
+          .height(50)
+          .width(207)
+          .onClick(()=>{
+            //告诉外界我点了确定
+            this.confirm()
+            this.controller.close()
+          })
+      }
+      .width('100%')
+      .height(70)
+      .backgroundColor($r('app.color.white'))
+      .justifyContent(FlexAlign.Center)
+    }
+    .backgroundColor($r('app.color.white'))
+    .borderRadius({
+      topLeft:16,
+      topRight:16
+    })
+    .padding({
+      left:21,
+      right:21
+    })
+  }
+}
+export {WustSelectCard}
