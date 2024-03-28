@@ -1,13 +1,27 @@
 import UIAbility from '@ohos.app.ability.UIAbility';
 import hilog from '@ohos.hilog';
 import window from '@ohos.window';
+import Ability from '@ohos.app.ability.Ability';
 import { TOKEN_KEY } from '../constants/token_key';
 import { AdvertClass } from '../models/advert';
 import { UserSettingClass } from '../utils/setting';
+import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
+import promptAction from '@ohos.promptAction';
 
 export default class EntryAbility extends UIAbility {
-  onCreate(want, launchParam) {
+    async onCreate(want, launchParam):Promise<void> {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
+    const manager=abilityAccessCtrl.createAtManager()
+      try{
+        await manager.requestPermissionsFromUser(this.context,[
+          'ohos.permission.MEDIA_LOCATION',
+          'ohos.permission.LOCATION',
+          'ohos.permission.APPROXIMATELY_LOCATION',
+        ])
+      }catch (error){
+        promptAction.showToast({message:"申请权限失败"})
+      }
+
   }
 
   onDestroy() {

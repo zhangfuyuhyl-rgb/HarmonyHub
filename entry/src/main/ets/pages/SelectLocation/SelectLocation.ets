@@ -1,8 +1,21 @@
+import geoLocationManager from '@ohos.geoLocationManager'
 import { WustCard, WustCardItem, WustNavBar } from '../../components'
 
 @Entry
 @Component
 struct SelectLocation {
+  async aboutToAppear(){
+    try{
+      const result=await geoLocationManager.getCurrentLocation()
+      AlertDialog.show({
+        message:JSON.stringify(result)
+      })
+    }catch (error){
+      AlertDialog.show({
+        message:'获取任务失败：'+JSON.stringify(error)
+      })
+    }
+  }
   build() {
     Column() {
       WustNavBar({ title: '当前位置' })
