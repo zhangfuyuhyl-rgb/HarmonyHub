@@ -1,4 +1,5 @@
 import geoLocationManager from '@ohos.geoLocationManager'
+import webview from '@ohos.web.webview'
 import { WustCard, WustCardItem, WustNavBar } from '../../components'
 
 @Entry
@@ -20,7 +21,7 @@ struct SelectLocation {
     Column() {
       WustNavBar({ title: '当前位置' })
       //  地图区域
-      Text("地图")
+      Web({src:"https://ditu.amap.com/",controller:new webview.WebviewController})
       Column() {
         WustCard() {
           WustCardItem({ leftTitle: '回龙观街道', rightTitle: '100m以内' })
