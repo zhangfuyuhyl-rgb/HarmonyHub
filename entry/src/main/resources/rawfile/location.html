@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #container {
+            width: 100%;
+            height: 100vh;
+            background-color: pink;
+        }
+    </style>
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'b78a1fc1fc7cf4a0e633591049a2b4c4',
+        }
+  </script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=1.4.15&key=ad7528e33b28d0a8ce19acda2bda3fe9"></script>
+</head>
+
+<body>
+<div id="container"></div>
+<script>
+        var map = new AMap.Map("container", {
+           zoom: 15, //级别
+           center: [114.283085, 30.440993], //中心点坐标
+         })
+
+       </script>
+
+</body>
+</html>
