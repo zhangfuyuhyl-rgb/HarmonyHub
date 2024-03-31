@@ -16,13 +16,106 @@
             height: 100vh;
             background-color: pink;
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     </style>
     <script type="text/javascript">
         window._AMapSecurityConfig = {
             securityJsCode:'b78a1fc1fc7cf4a0e633591049a2b4c4',
         }
-  </script>
-    <script type="text/javascript" src="https://webapi.amap.com/maps?v=1.4.15&key=ad7528e33b28d0a8ce19acda2bda3fe9"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    <script type="text/javascript"
+            src="https://webapi.amap.com/maps?v=1.4.15&key=ad7528e33b28d0a8ce19acda2bda3fe9"></script>
 </head>
 
 <body>
@@ -33,7 +126,65 @@
            center: [114.283085, 30.440993], //中心点坐标
          })
 
-       </script>
+        window.onload=function(){
+            if(window.wust){
+                wust.getLocation("getLocation")
+            }
+        }
+        function getLocation (lon,lat){
+            //将坐标定位到对应经纬度上
+            map.setZoomAndCenter(15,[lon,lat])
+                    map.plugin(["AMap.PlaceSearch"], function () {
+          var MSearch = new AMap.PlaceSearch({
+            pageSize: 4,    //因为这里仅需要四条记录
+            pageIndex: 1, //请求页码，默认1
+            extensions: "base", //返回信息详略，默认为base（基本信息）
+          }) //构造PlaceSearch类
+          AMap.event.addListener(MSearch, "complete", (result) => {
+           wust.receiveData("search_list",JSON.stringify(result?.poiList?.pois ||[]))
+          }) //返回结果
+          MSearch.searchNearBy("地点", new AMap.LngLat(lon, lat)) //关键字查询
+        })
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
 
 </body>
 </html>
