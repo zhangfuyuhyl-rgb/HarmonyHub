@@ -2,6 +2,7 @@ import webview from '@ohos.web.webview'
 import { WustCard, WustCardItem, WustNavBar } from '../../components'
 import { WebSdkClass } from '../../utils'
 import { AddressItem } from '../../models'
+import router from '@ohos.router'
 
 @Entry
 @Component
@@ -41,6 +42,14 @@ struct SelectLocation {
         WustCard() {
           ForEach(this.list, (item: AddressItem) => {
             WustCardItem({ leftTitle: item.address, rightTitle: `${item.distance}米` })
+              .onClick(() => {
+                router.back({
+                  url: 'pages/ExceptionReport/ExceptionReport',
+                  params: { //可以理解为params是个字面量对象
+                    address: item.address.substring(0, 8)
+                  }
+                })
+              })
           })
         }
       }.position({
