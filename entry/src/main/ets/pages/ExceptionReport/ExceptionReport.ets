@@ -9,6 +9,8 @@ import {
   WustUpload
 } from '../../components'
 import { CommonRouterParams, ExceptionParamsType, ExceptionParamsTypeModel } from '../../models'
+import { exception } from '../../api'
+import promptAction from '@ohos.promptAction'
 
 @Entry
 @Component
@@ -91,6 +93,9 @@ struct ExceptionReport {
     if (params && params.address) {
       this.exceptionForm.exceptionPlace = params.address
     }
+    if (params && params.id) {
+      this.exceptionForm.transportTaskId = params.id
+    }
   }
 
   getBtnEnable() {
@@ -99,6 +104,15 @@ struct ExceptionReport {
       && this.exceptionForm.exceptionPlace
       && this.exceptionForm.exceptionType
       && this.exceptionForm.exceptionTime)
+  }
+
+  async btnException() {
+    await exception(this.exceptionForm)
+    promptAction.showToast({
+      message: "上报异常成功",
+      duration: 3000
+    })
+    router.back()
   }
 
   build() {
@@ -162,6 +176,9 @@ struct ExceptionReport {
           .width(207)
           .backgroundColor(this.getBtnEnable() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .enabled(this.getBtnEnable())
+          .onClick(() => {
+            this.btnException()
+          })
       }
       .position({
         y: '100%'

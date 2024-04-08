@@ -1,112 +1,122 @@
 import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
-import { getTaskDetail, pickUp,deliver} from '../../api'
-import { WustLoadClass, WustNavBar,WustToggleCard,WustUpload,WustLoading} from '../../components'
-import { CommonRouterParams ,TaskDetailInfoModel,TaskDetailInfo, PickUpParamsModel, TaskTypeEnum, DeliverParamsTypeModel} from '../../models'
+import { getTaskDetail, pickUp, deliver } from '../../api'
+import { WustLoadClass, WustNavBar, WustToggleCard, WustUpload, WustLoading } from '../../components'
+import {
+  CommonRouterParams,
+  TaskDetailInfoModel,
+  TaskDetailInfo,
+  PickUpParamsModel,
+  TaskTypeEnum,
+  DeliverParamsTypeModel
+} from '../../models'
+
 @Entry
 @Component
 struct TaskDetail {
-  layer:CustomDialogController=new CustomDialogController({
-    alignment:DialogAlignment.Center,
-    autoCancel:false,
-    customStyle:true,
-    builder:WustLoading({loadingText:"数据加载中"})
+  layer: CustomDialogController = new CustomDialogController({
+    alignment: DialogAlignment.Center,
+    autoCancel: false,
+    customStyle: true,
+    builder: WustLoading({ loadingText: "数据加载中" })
   })
-
-  scroll:Scroller=new Scroller() //属于外力控制
-
-  @State
-  taskDetailData:TaskDetailInfoModel =new TaskDetailInfoModel({} as TaskDetailInfo)
+  scroll: Scroller = new Scroller() //属于外力控制
 
   @State
-  @Watch("updateCargoPickUp")//利用watch监听实现子组件对父组件的影响（子传父）
-  cargoPickUpClass:WustLoadClass=new WustLoadClass() //提货凭证
+  taskDetailData: TaskDetailInfoModel = new TaskDetailInfoModel({} as TaskDetailInfo)
+  @State
+  @Watch("updateCargoPickUp") //利用watch监听实现子组件对父组件的影响（子传父）
+  cargoPickUpClass: WustLoadClass = new WustLoadClass() //提货凭证
   @State
   @Watch("updateCargo")
-  cargoClass:WustLoadClass=new WustLoadClass() //提货照片
+  cargoClass: WustLoadClass = new WustLoadClass() //提货照片
 
   @State
   @Watch("updateDeliverClass")
-  deliverClass:WustLoadClass=new WustLoadClass()//交付图片列表对象
+  deliverClass: WustLoadClass = new WustLoadClass() //交付图片列表对象
   @State
   @Watch("updateCertificateClass")
-  certificateClass:WustLoadClass=new WustLoadClass()//交付图片凭证
+  certificateClass: WustLoadClass = new WustLoadClass() //交付图片凭证
 
-  aboutToAppear(){
-    const params=router.getParams() as CommonRouterParams
-    if(params && params.id){
+  aboutToAppear() {
+    const params = router.getParams() as CommonRouterParams
+    if (params && params.id) {
       this.getTaskDetail(params.id)
     }
   }
   //子传父
-  updateCargoPickUp(){
-      this.taskDetailData.cargoPickUpPictureList=this.cargoPickUpClass.images
+  updateCargoPickUp() {
+    this.taskDetailData.cargoPickUpPictureList = this.cargoPickUpClass.images
   }
 
-  updateCargo(){
-      this.taskDetailData.cargoPictureList=this.cargoClass.images
+  updateCargo() {
+    this.taskDetailData.cargoPictureList = this.cargoClass.images
   }
-  updateDeliverClass(){
-    this.taskDetailData.deliverPictureList= this.deliverClass.images
+
+  updateDeliverClass() {
+    this.taskDetailData.deliverPictureList = this.deliverClass.images
   }
-  updateCertificateClass(){
-    this.taskDetailData.certificatePictureList=this.certificateClass.images
+
+  updateCertificateClass() {
+    this.taskDetailData.certificatePictureList = this.certificateClass.images
   }
   //获取提货的状态
-  getPickUpState(){
-    return this.taskDetailData.cargoPickUpPictureList?.length>0&&
-    this.taskDetailData.cargoPictureList?.length >0&&
-    this.taskDetailData.cargoPickUpPictureList.every(item=>!!item.url )&&//every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
-    this.taskDetailData.cargoPictureList.every(item=>!!item.url)
+  getPickUpState() {
+    return this.taskDetailData.cargoPickUpPictureList?.length > 0 &&
+    this.taskDetailData.cargoPictureList?.length > 0 &&
+    this.taskDetailData.cargoPickUpPictureList.every(item =>!!item.url) && //every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
+    this.taskDetailData.cargoPictureList.every(item =>!!item.url)
   }
 
   //获取交货按钮状态
-  getDeliverState(){
-    return this.taskDetailData.deliverPictureList?.length>0&&
-    this.taskDetailData.certificatePictureList?.length >0&&
-    this.taskDetailData.deliverPictureList.every(item=>!!item.url )&&//every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
-    this.taskDetailData.certificatePictureList.every(item=>!!item.url)
+  getDeliverState() {
+    return this.taskDetailData.deliverPictureList?.length > 0 &&
+    this.taskDetailData.certificatePictureList?.length > 0 &&
+    this.taskDetailData.deliverPictureList.every(item =>!!item.url) && //every是数组函数，用于检查数组中是否每一项都满足条件，而！！是强制转化为boolean
+    this.taskDetailData.certificatePictureList.every(item =>!!item.url)
   }
-  async getTaskDetail(id:string){
-    this.layer.open()
-     this.taskDetailData = await getTaskDetail(id)
-     //将获取到的详情数据更新到子组件class上
-     //接口问题，因为空数据时会返回null，使用短路表达式防止报错
-    //父传子，通过observe影响子组件重新渲染
-    this.cargoPickUpClass.images=this.taskDetailData.cargoPickUpPictureList || []
-    this.cargoClass.images=this.taskDetailData.cargoPictureList || []
 
-    this.deliverClass.images=this.taskDetailData.deliverPictureList||[]
-    this.certificateClass.images=this.taskDetailData.certificatePictureList||[]
+  async getTaskDetail(id: string) {
+    this.layer.open()
+    this.taskDetailData = await getTaskDetail(id)
+    //将获取到的详情数据更新到子组件class上
+    //接口问题，因为空数据时会返回null，使用短路表达式防止报错
+    //父传子，通过observe影响子组件重新渲染
+    this.cargoPickUpClass.images = this.taskDetailData.cargoPickUpPictureList || []
+    this.cargoClass.images = this.taskDetailData.cargoPictureList || []
+
+    this.deliverClass.images = this.taskDetailData.deliverPictureList || []
+    this.certificateClass.images = this.taskDetailData.certificatePictureList || []
     this.layer.close()
   }
 
   //提货方法
-  async btnPickUp(){
+  async btnPickUp() {
     await pickUp(new PickUpParamsModel({
-      id:this.taskDetailData.id,
-      cargoPictureList:this.taskDetailData.cargoPictureList,
-      cargoPickUpPictureList:this.taskDetailData.cargoPickUpPictureList
+      id: this.taskDetailData.id,
+      cargoPictureList: this.taskDetailData.cargoPictureList,
+      cargoPickUpPictureList: this.taskDetailData.cargoPickUpPictureList
     }))
     promptAction.showToast({
-      message:"提货成功"
+      message: "提货成功"
     })
     //重新加载一下数据即可,后续会处理
     this.getTaskDetail(this.taskDetailData.id)
   }
   //交货方法
-  async btnDeliver(){
+  async btnDeliver() {
     await deliver(new DeliverParamsTypeModel({
-      id:this.taskDetailData.id,
-      certificatePictureList:this.taskDetailData.certificatePictureList,
-      deliverPictureList:this.taskDetailData.deliverPictureList
+      id: this.taskDetailData.id,
+      certificatePictureList: this.taskDetailData.certificatePictureList,
+      deliverPictureList: this.taskDetailData.deliverPictureList
     }))
     promptAction.showToast({
-      message:"交货成功"
+      message: "交货成功"
     })
     //
     this.getTaskDetail(this.taskDetailData.id)
   }
+
   @Builder
   getBaseContentItem(item: BaseBuilderClass) {
     Row() {
@@ -131,6 +141,7 @@ struct TaskDetail {
           Text("起").baseTextOneStyle()
           Text(this.taskDetailData.startAddress).baseTextTwoStyle()
         }.margin({ top: 21 })
+
         Row() {
           Text("止").baseTextOneStyle().backgroundColor($r('app.color.primary'))
           Text(this.taskDetailData.endAddress).baseTextTwoStyle()
@@ -200,13 +211,21 @@ struct TaskDetail {
   getTransLineContent() {
     Row() {
       Column() {
-        Text(this.taskDetailData.startProvince).fontSize(16).fontColor($r('app.color.text_primary')).lineHeight(22).fontWeight(600)
+        Text(this.taskDetailData.startProvince)
+          .fontSize(16)
+          .fontColor($r('app.color.text_primary'))
+          .lineHeight(22)
+          .fontWeight(600)
         Text(this.taskDetailData.startCity).fontSize(14).lineHeight(22)
       }.width(50)
 
       Image($r("app.media.ic_right_arrow")).width(36).height(16)
       Column() {
-        Text(this.taskDetailData.endProvince).fontSize(16).fontColor($r('app.color.text_primary')).lineHeight(22).fontWeight(600)
+        Text(this.taskDetailData.endProvince)
+          .fontSize(16)
+          .fontColor($r('app.color.text_primary'))
+          .lineHeight(22)
+          .fontWeight(600)
         Text(this.taskDetailData.endCity).fontSize(14).lineHeight(22)
       }.width(50)
     }.justifyContent(FlexAlign.SpaceBetween).alignItems(VerticalAlign.Center).width('100%').padding({
@@ -217,22 +236,22 @@ struct TaskDetail {
 
   //专门负责提货详情的结构
   @Builder
-  getPickUpContent(){
-      WustUpload({title:"请拍照上传货品凭证",upClass:this.cargoPickUpClass,
-      canUpload:this.taskDetailData.status===TaskTypeEnum.Waiting
-      }) //虽然upClass在组件中是直接接口获取的，这里这个赋值操作是为了双向绑定，也是为了回显
-      WustUpload({title:"请拍照上传货品照片",upClass:this.cargoClass,
-        canUpload:this.taskDetailData.status===TaskTypeEnum.Waiting
-      })
+  getPickUpContent() {
+    WustUpload({ title: "请拍照上传货品凭证", upClass: this.cargoPickUpClass,
+      canUpload: this.taskDetailData.status === TaskTypeEnum.Waiting
+    }) //虽然upClass在组件中是直接接口获取的，这里这个赋值操作是为了双向绑定，也是为了回显
+    WustUpload({ title: "请拍照上传货品照片", upClass: this.cargoClass,
+      canUpload: this.taskDetailData.status === TaskTypeEnum.Waiting
+    })
   }
   //专门负责交货详情的结构
   @Builder
-  getDeliveredContent(){
-    WustUpload({title:"请拍照上传交货货品凭证",upClass:this.certificateClass,
-    canUpload:this.taskDetailData.status===TaskTypeEnum.Line
+  getDeliveredContent() {
+    WustUpload({ title: "请拍照上传交货货品凭证", upClass: this.certificateClass,
+      canUpload: this.taskDetailData.status === TaskTypeEnum.Line
     }) //虽然upClass在组件中是直接接口获取的，这里这个赋值操作是为了双向绑定，也是为了回显
-    WustUpload({title:"请拍照上传交货货品照片",upClass:this.deliverClass,
-      canUpload:this.taskDetailData.status===TaskTypeEnum.Line
+    WustUpload({ title: "请拍照上传交货货品照片", upClass: this.deliverClass,
+      canUpload: this.taskDetailData.status === TaskTypeEnum.Line
     })
   }
   // 底部按钮结构
@@ -240,33 +259,33 @@ struct TaskDetail {
   getBottomBtn() {
     //已完成不显示任何按钮
     Row() {
-      if(this.taskDetailData.status===TaskTypeEnum.Waiting){
+      if (this.taskDetailData.status === TaskTypeEnum.Waiting) {
         Button("延迟收货", { type: ButtonType.Capsule })
           .backgroundColor($r('app.color.btn_gray'))
           .fontColor($r('app.color.text_primary'))
           .fontSize(16)
           .height(50)
           .width(125)
-          .onClick(()=>{
+          .onClick(() => {
             router.pushUrl({
-              url:'pages/Delay/Delay',
-              params:{
-                id:this.taskDetailData.id,
-                oldTime:this.taskDetailData.planDepartureTime
+              url: 'pages/Delay/Delay',
+              params: {
+                id: this.taskDetailData.id,
+                oldTime: this.taskDetailData.planDepartureTime
               }
             })
           })
         Button("提货", { type: ButtonType.Capsule })
-          .backgroundColor(this.getPickUpState()?$r('app.color.primary'):$r('app.color.primary_disabled'))
+          .backgroundColor(this.getPickUpState() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .fontColor($r('app.color.white'))
           .height(50)
           .flexGrow(1)
           .margin({ left: 13 })
           .enabled(this.getPickUpState())
-          .onClick(()=>{
+          .onClick(() => {
             this.btnPickUp()
           })
-      }else if(this.taskDetailData.status===TaskTypeEnum.Line){
+      } else if (this.taskDetailData.status === TaskTypeEnum.Line) {
         //显示上报异常和交货
         Button("上报异常", { type: ButtonType.Capsule })
           .backgroundColor($r('app.color.btn_gray'))
@@ -274,9 +293,12 @@ struct TaskDetail {
           .fontSize(16)
           .height(50)
           .width(125)
-          .onClick(()=>{
+          .onClick(() => {
             router.pushUrl({
-              url:'pages/ExceptionReport/ExceptionReport'
+              url: 'pages/ExceptionReport/ExceptionReport',
+              params: {
+                id: this.taskDetailData.transportTaskId
+              }
             })
           })
         Button("交货", { type: ButtonType.Capsule })
@@ -286,22 +308,22 @@ struct TaskDetail {
           .margin({ left: 13 })
           .backgroundColor(this.getPickUpState() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .enabled(this.getDeliverState())
-          .onClick(()=>{
+          .onClick(() => {
             this.btnDeliver()
           })
       }
-      else if(this.taskDetailData.status===TaskTypeEnum.Delivered){
-        Row(){
+      else if (this.taskDetailData.status === TaskTypeEnum.Delivered) {
+        Row() {
           Button("回车登记")
             .height(50)
             .width('80%')
             .backgroundColor($r('app.color.primary'))
             .fontColor($r('app.color.white'))
-            .onClick(()=>{
+            .onClick(() => {
               router.pushUrl({
-                url:"pages/CarRecord/CarRecord",
-                params:{
-                  id:this.taskDetailData.id
+                url: "pages/CarRecord/CarRecord",
+                params: {
+                  id: this.taskDetailData.id
                 }
               })
             })
@@ -313,47 +335,52 @@ struct TaskDetail {
     }
     .width('100%')
     .padding({ left: 15, right: 15 })
-    .height(70).
-    justifyContent(FlexAlign.SpaceBetween).
-    alignItems(VerticalAlign.Center)
+    .height(70)
+    .justifyContent(FlexAlign.SpaceBetween)
+    .alignItems(VerticalAlign.Center)
     .backgroundColor($r('app.color.white'))
     .position({ y: '100%' })
     .translate({ y: -70 })
   }
+
   build() {
-    Column(){
-      WustNavBar({title:'任务详情'})
-      Scroll(this.scroll){
+    Column() {
+      WustNavBar({ title: '任务详情' })
+      Scroll(this.scroll) {
         //Scroll里面只能有一个组件
-        Column(){
-          WustToggleCard({title:'基本信息'}){
+        Column() {
+          WustToggleCard({ title: '基本信息' }) {
             this.getBaseContent()
           }
-          WustToggleCard({title:'车辆信息'}){
+
+          WustToggleCard({ title: '车辆信息' }) {
             this.getTransLineContent()
           }
-          WustToggleCard({title:'司机信息'}){
+
+          WustToggleCard({ title: '司机信息' }) {
             this.getDriverContent()
           }
-          if(this.taskDetailData.status===TaskTypeEnum.Waiting||
-             this.taskDetailData.status===TaskTypeEnum.Delivered//这个和下面那个都是为了在已完成这里复用组件显示提交货信息
-          ){
-            WustToggleCard({title:'提货信息'}){
+
+          if (this.taskDetailData.status === TaskTypeEnum.Waiting ||
+          this.taskDetailData.status === TaskTypeEnum.Delivered //这个和下面那个都是为了在已完成这里复用组件显示提交货信息
+          ) {
+            WustToggleCard({ title: '提货信息' }) {
               this.getPickUpContent()
             }
           }
-          if(this.taskDetailData.status===TaskTypeEnum.Line||
-             this.taskDetailData.status===TaskTypeEnum.Delivered
-          ){
-            WustToggleCard({title:'交货信息'}){
+          if (this.taskDetailData.status === TaskTypeEnum.Line ||
+          this.taskDetailData.status === TaskTypeEnum.Delivered
+          ) {
+            WustToggleCard({ title: '交货信息' }) {
               this.getDeliveredContent()
             }
           }
         }
       }
       .padding({
-        bottom:130
+        bottom: 130
       })
+
       this.getBottomBtn()
     }
     .backgroundColor($r('app.color.background_page'))
