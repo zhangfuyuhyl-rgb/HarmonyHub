@@ -8,7 +8,8 @@ import {
   TaskDetailInfo,
   PickUpParamsModel,
   TaskTypeEnum,
-  DeliverParamsTypeModel
+  DeliverParamsTypeModel,
+  ExceptionList
 } from '../../models'
 
 @Entry
@@ -44,6 +45,14 @@ struct TaskDetail {
       this.getTaskDetail(params.id)
     }
   }
+
+  async onPageShow() { //在上报的新的异常记录返回任务详情界面时，利用标记指定刷新异常信息这部分的数据
+    const params = router.getParams() as CommonRouterParams
+    if (params && params.addExcept) {
+      this.taskDetailData.exceptionList = (await getTaskDetail(this.taskDetailData.id)).exceptionList
+    }
+  }
+
   //子传父
   updateCargoPickUp() {
     this.taskDetailData.cargoPickUpPictureList = this.cargoPickUpClass.images
@@ -343,6 +352,38 @@ struct TaskDetail {
     .translate({ y: -70 })
   }
 
+  // 获取异常信息
+  @Builder
+  getExceptionContent() {
+    ForEach(this.taskDetailData.exceptionList, (item: ExceptionList) => {
+      Row() {
+        Column() {
+          Row() {
+            Text("上报时间").fontSize(14).fontColor($r('app.color.text_primary'))
+            Text(item.exceptionTime).margin({ left: 20 }).fontColor($r('app.color.text_secondary'))
+          }.height(50).alignItems(VerticalAlign.Center).width('100%')
+
+          Row() {
+            Text("异常类型").fontSize(14).fontColor($r('app.color.text_primary'))
+            Text(item.exceptionType).margin({ left: 20 }).fontColor($r('app.color.text_secondary'))
+          }.height(50).alignItems(VerticalAlign.Center).width('100%')
+
+          Row() {
+            Text("处理结果").fontSize(14).fontColor($r('app.color.text_primary'))
+            Text("继续运输").margin({ left: 20 }).fontColor($r('app.color.text_secondary'))
+          }.height(50).alignItems(VerticalAlign.Center).width('100%')
+        }
+        // 跳转到详情
+        Image($r("app.media.ic_btn_more")).width(24).height(24)
+      }
+      .width('100%')
+      .padding({ left: 15, right: 15 })
+      .alignItems(VerticalAlign.Center)
+      .justifyContent(FlexAlign.SpaceBetween)
+
+    })
+  }
+
   build() {
     Column() {
       WustNavBar({ title: '任务详情' })
@@ -359,6 +400,12 @@ struct TaskDetail {
 
           WustToggleCard({ title: '司机信息' }) {
             this.getDriverContent()
+          }
+
+          if (this.taskDetailData.exceptionList?.length > 0) {
+            WustToggleCard({ title: '异常信息' }) {
+              this.getExceptionContent()
+            }
           }
 
           if (this.taskDetailData.status === TaskTypeEnum.Waiting ||
