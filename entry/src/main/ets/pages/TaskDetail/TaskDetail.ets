@@ -11,6 +11,7 @@ import {
   DeliverParamsTypeModel,
   ExceptionList
 } from '../../models'
+import call from '@ohos.telephony.call'
 
 @Entry
 @Component
@@ -137,6 +138,9 @@ struct TaskDetail {
         Text(item.value).fontSize(14).fontColor($r('app.color.text_secondary'))
         if (item.icon) {
           Image(item.icon).width(24).height(24)
+            .onClick(() => {
+              item?.iconClick?.()
+            })
         }
       }
     }.justifyContent(FlexAlign.SpaceBetween).width('100%').margin({
@@ -175,6 +179,7 @@ struct TaskDetail {
     }.justifyContent(FlexAlign.SpaceBetween).alignItems(VerticalAlign.Center).width('100%')
 
     Divider().vertical(false).height(2).color($r('app.color.background_divider')).margin({ left: 8, right: 8, top: 21 })
+
     this.getBaseContentItem({
       title: '任务编号',
       value: this.taskDetailData.transportTaskId
@@ -186,7 +191,10 @@ struct TaskDetail {
     this.getBaseContentItem({
       title: '联系电话',
       value: this.taskDetailData.startHandoverPhone,
-      icon: $r('app.media.ic_phone')
+      icon: $r('app.media.ic_phone'),
+      iconClick: () => {
+        call.makeCall(this.taskDetailData.startHandoverPhone)
+      }
     })
     this.getBaseContentItem({
       title: '提货时间',
@@ -464,4 +472,6 @@ class BaseBuilderClass {
   title: string = ""
   value: string = ""
   icon?: ResourceStr = ""
+  iconClick?: () => void = () => {
+  }
 }
