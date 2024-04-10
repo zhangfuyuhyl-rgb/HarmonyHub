@@ -175,6 +175,15 @@ struct TaskDetail {
         .margin({
           top: 20
         })
+        .onClick(() => {
+          router.pushUrl({
+            url: 'pages/Navigation/NavigationPage',
+            params: {
+              start: this.taskDetailData.startAddress,
+              end: this.taskDetailData.endAddress
+            }
+          })
+        })
       }
     }.justifyContent(FlexAlign.SpaceBetween).alignItems(VerticalAlign.Center).width('100%')
 

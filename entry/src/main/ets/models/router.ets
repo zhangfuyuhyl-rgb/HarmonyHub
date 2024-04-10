@@ -8,4 +8,6 @@ export class CommonRouterParams {
   address?: string = ""
   addExcept?: boolean = false
   formData?: ExceptionListModel
+  start?: string = ""
+  end?: string = ""
 }
