@@ -1,52 +1,51 @@
-
-import {TaskListItemModel, TaskListParams, TaskListParamsModel,TaskTypeEnum} from '../../../models'
+import { TaskListItemModel, TaskListParams, TaskListParamsModel, TaskTypeEnum } from '../../../models'
 import { getTaskList } from '../../../api'
-import TaskItemCard  from './TaskItemCard'
-import {WustLoading,WustList} from '../../../components'
+import TaskItemCard from './TaskItemCard'
+import { WustLoading, WustList } from '../../../components'
 import promptAction from '@ohos.promptAction'
-@Component
-struct TaskList{
-  @State
-  queryParams:TaskListParamsModel= new TaskListParamsModel({
-    page:1,
-    pageSize:5,
-    status:TaskTypeEnum.Waiting
-  } as TaskListParams)
 
+@Component
+struct TaskList {
   @State
-  taskListData:TaskListItemModel[]=[]
+  queryParams: TaskListParamsModel = new TaskListParamsModel({
+    page: 1,
+    pageSize: 5,
+    status: TaskTypeEnum.Waiting
+  } as TaskListParams)
+  @State
+  taskListData: TaskListItemModel[] = []
   // @State
   // refreshIng:boolean=false //控制下拉状态的变量（先用组件，然后发现缺东西了再来声明
   @State
-  allPage:number=1//总页数
+  allPage: number = 1 //总页数
   //
   // @State
   // loading:boolean=false //是否在加载数据
   // aboutToAppear(){
   //   this.getTaskList()
   // }
-  async getTaskList(append:boolean){
-    const result=await getTaskList(this.queryParams)
-    if(append){
+  async getTaskList(append: boolean) {
+    const result = await getTaskList(this.queryParams)
+    if (append) {
       //追加数据到数组后方，这里的短路表达式是防止result.items这个本来应该是数组类型，结果后端返回的是null，导致程序崩溃
-      this.taskListData=this.taskListData.concat(result.items||[])
-    }else{
-      this.taskListData=result.items||[]
+      this.taskListData = this.taskListData.concat(result.items || [])
+    } else {
+      this.taskListData = result.items || []
     }
 
-    this.allPage=result.pages;//取到总页数
-    this.queryParams.page++;//下一次请求的页码
+    this.allPage = result.pages; //取到总页数
+    this.queryParams.page++; //下一次请求的页码
   }
 
   //下拉刷新的方法（因为onstageChange中需要用到才来设置的）
-  async onRefresh(){
-    this.allPage=1//总页数也要回到第一页（避免初始化时没有获取到数据而出现后续无法实现上拉加载的情况）（这里影响的是上拉加载这里的逻辑）
-    this.queryParams.page=1 //先将页码重置为1（第一页）
-    await this.getTaskList(false)//加上await可以实现只有加载完数据才关闭加载动画的效果
+  async onRefresh() {
+    this.allPage = 1 //总页数也要回到第一页（避免初始化时没有获取到数据而出现后续无法实现上拉加载的情况）（这里影响的是上拉加载这里的逻辑）
+    this.queryParams.page = 1 //先将页码重置为1（第一页）
+    await this.getTaskList(false) //加上await可以实现只有加载完数据才关闭加载动画的效果
     // this.loading=false  //控制上拉加载（避免当全部数据加载完时，loading永远处于true状态）
     // this.refreshIng=false
     promptAction.showToast({
-      message:'刷新成功'
+      message: '刷新成功'
     })
   }
 
@@ -110,35 +109,77 @@ struct TaskList{
   // }
 
   @Builder
-  renderItem(item:object){
-    TaskItemCard({taskItemData:item as TaskListItemModel})
+  renderItem(item: object) {
+    TaskItemCard({ taskItemData: item as TaskListItemModel })
   }
 
-  build(){
-    Column(){
+  @Builder
+  getSearchForm() {
+    Column() {
+      Row() {
+        Search({ placeholder: '请输入任务编号' }).backgroundColor($r('app.color.background_page')).height(32)
+      }
+      .justifyContent(FlexAlign.Center)
+      .padding({ left: 15, right: 15, bottom: 5 })
+
+      Row() {
+        // 完成搜索页需要测试点击之后键盘和弹层同时弹出的情况
+        Button('开始时间')
+          .fontSize(14)
+          .width(106)
+          .height(32)
+          .padding({ left: 0, right: 0 })
+          .fontColor('#999')
+          .backgroundColor($r('app.color.background_page'))
+
+        Text("至")
+        Button('结束时间')
+          .fontSize(14)
+          .width(110)
+          .height(32)
+          .padding({ left: 0, right: 0 })
+          .fontColor('#999')
+          .backgroundColor($r('app.color.background_page'))
+        Button("筛选")
+          .backgroundColor($r('app.color.primary_disabled'))
+          .height(32)
+          .width(60)
+      }.width('100%').alignItems(VerticalAlign.Center).justifyContent(FlexAlign.SpaceAround)
+    }
+    .backgroundColor($r('app.color.white'))
+    .padding(15)
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+  }
+
+  build() {
+    Column() {
+      //只有状态为已完成时 才有搜索框
+      if (this.queryParams.status === TaskTypeEnum.Finish) {
+        this.getSearchForm()
+      }
       WustList({
         //数据源
-        dataSource:$taskListData,
+        dataSource: $taskListData,
         //是否结束
-        finished:this.allPage<this.queryParams.page,
+        finished: this.allPage < this.queryParams.page,
         //下拉刷新
-        onRefresh:async ()=>{
+        onRefresh: async () => {
           //这里使用箭头函数是为了调整this的指向为父组件，否者根据this指向调用者原则，这会指向子组件
           await this.onRefresh()
         },
         //上拉加载
-        onLoad:async ()=>{
+        onLoad: async () => {
           await this.getTaskList(true)
         },
-        renderItem:this.renderItem,
-        loadingText:"疯狂加载中",
-        finishText:"没啦没啦"
+        renderItem: this.renderItem,
+        loadingText: "疯狂加载中",
+        finishText: "没啦没啦"
       })
     }
     .height('100%')
 
   }
-
 }
 
 export default TaskList
