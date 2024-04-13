@@ -14,6 +14,8 @@ struct TaskList {
   } as TaskListParams)
   @State
   taskListData: TaskListItemModel[] = []
+  @State
+  reset: boolean = false //控制按钮筛选和重置两种状态的转化
   // @State
   // refreshIng:boolean=false //控制下拉状态的变量（先用组件，然后发现缺东西了再来声明
   @State
@@ -175,12 +177,19 @@ struct TaskList {
             })
           })
 
-        Button("筛选")
+        Button(this.reset ? "重置" : "筛选")
           .backgroundColor(this.getSearchEnable() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .height(32)
           .width(60)
           .enabled(this.getSearchEnable())
           .onClick(async () => {
+            if (this.reset) { //重置状态下
+              this.queryParams.startTime = ""
+              this.queryParams.endTime = ""
+              this.reset = false
+            } else {
+              this.reset = true
+            }
             this.layer.open()
             //筛选前将页面状态重新初始化
             this.allPage = 1
