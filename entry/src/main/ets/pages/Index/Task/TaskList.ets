@@ -113,6 +113,10 @@ struct TaskList {
     TaskItemCard({ taskItemData: item as TaskListItemModel })
   }
 
+  addZero(value: number) {
+    return value.toString().padStart(2, "0")
+  }
+
   @Builder
   getSearchForm() {
     Column() {
@@ -124,22 +128,41 @@ struct TaskList {
 
       Row() {
         // 完成搜索页需要测试点击之后键盘和弹层同时弹出的情况
-        Button('开始时间')
+        Button(this.queryParams.startTime || '开始时间')
           .fontSize(14)
           .width(106)
           .height(32)
           .padding({ left: 0, right: 0 })
           .fontColor('#999')
           .backgroundColor($r('app.color.background_page'))
+          .onClick(() => {
+            DatePickerDialog.show({
+              selected: new Date(),
+              onAccept: (value: DatePickerResult) => {
+                this.queryParams.startTime =
+                `${value.year}-${this.addZero(value.month ! + 1)}-${this.addZero(value.day)}` //因为value的month是可选属性，可能为undefined，加1的时候就会报错，所以加一个非空断言
+              }
+            })
+          })
 
         Text("至")
-        Button('结束时间')
+        Button(this.queryParams.endTime || '结束时间')
           .fontSize(14)
           .width(110)
           .height(32)
           .padding({ left: 0, right: 0 })
           .fontColor('#999')
           .backgroundColor($r('app.color.background_page'))
+          .onClick(() => {
+            DatePickerDialog.show({
+              selected: new Date(),
+              onAccept: (value: DatePickerResult) => {
+                this.queryParams.endTime =
+                `${value.year}-${this.addZero(value.month ! + 1)}-${this.addZero(value.day)}` //因为value的month是可选属性，可能为undefined，加1的时候就会报错，所以加一个非空断言
+              }
+            })
+          })
+
         Button("筛选")
           .backgroundColor($r('app.color.primary_disabled'))
           .height(32)
