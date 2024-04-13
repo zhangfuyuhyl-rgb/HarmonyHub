@@ -24,6 +24,14 @@ struct TaskList {
   // aboutToAppear(){
   //   this.getTaskList()
   // }
+
+  layer: CustomDialogController = new CustomDialogController({
+    autoCancel: false,
+    customStyle: true,
+    alignment: DialogAlignment.Center,
+    builder: WustLoading()
+  })
+
   async getTaskList(append: boolean) {
     const result = await getTaskList(this.queryParams)
     if (append) {
@@ -116,6 +124,10 @@ struct TaskList {
   addZero(value: number) {
     return value.toString().padStart(2, "0")
   }
+  //获取搜索按钮的可用性
+  getSearchEnable() {
+    return !!(this.queryParams.startTime && this.queryParams.endTime)
+  }
 
   @Builder
   getSearchForm() {
@@ -164,9 +176,18 @@ struct TaskList {
           })
 
         Button("筛选")
-          .backgroundColor($r('app.color.primary_disabled'))
+          .backgroundColor(this.getSearchEnable() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .height(32)
           .width(60)
+          .enabled(this.getSearchEnable())
+          .onClick(async () => {
+            this.layer.open()
+            //筛选前将页面状态重新初始化
+            this.allPage = 1
+            this.queryParams.page = 1
+            await this.getTaskList(false)
+            this.layer.close()
+          })
       }.width('100%').alignItems(VerticalAlign.Center).justifyContent(FlexAlign.SpaceAround)
     }
     .backgroundColor($r('app.color.white'))
