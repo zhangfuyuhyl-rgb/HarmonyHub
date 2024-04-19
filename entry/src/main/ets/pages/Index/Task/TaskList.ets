@@ -135,7 +135,32 @@ struct TaskList {
   getSearchForm() {
     Column() {
       Row() {
-        Search({ placeholder: '请输入任务编号' }).backgroundColor($r('app.color.background_page')).height(32)
+        Search({ placeholder: '请输入任务编号', value: this.queryParams.transportTaskId || '' })
+          .backgroundColor($r('app.color.background_page'))
+          .height(32)
+          .onChange(value => {
+            this.queryParams.transportTaskId = value
+          })
+          .onSubmit(async (value) => { //当点击输入法那个右下角的确定时该函数响应
+            this.layer.open()
+            //只要已查询，页表肯定回到1,也就是从第一页开始查询
+            this.queryParams.page = 1
+            if (value) {
+              //value有值的情况下，需处理字符串中包含非数字类型（api接口只响应纯数字字符串）
+              this.queryParams.startTime = '' //查询单号时忽略给定时间区间
+              this.queryParams.endTime = ''
+              this.queryParams.transportTaskId = isNaN(parseInt(value)) ? "0" : value
+              //将按钮修改为筛选
+              this.reset = false
+              this.allPage = 0 //锁死当前只能有一条记录
+            } else {
+              this.allPage = 1 //没有值意味查不到，恢复到正常显示所有已完成的状态
+              this.queryParams.transportTaskId = ""
+            }
+            const result = await getTaskList(this.queryParams) //直接调用接口
+            this.taskListData = result.items || []
+            this.layer.close()
+          })
       }
       .justifyContent(FlexAlign.Center)
       .padding({ left: 15, right: 15, bottom: 5 })
@@ -183,6 +208,7 @@ struct TaskList {
           .width(60)
           .enabled(this.getSearchEnable())
           .onClick(async () => {
+            this.queryParams.transportTaskId = ""
             if (this.reset) { //重置状态下
               this.queryParams.startTime = ""
               this.queryParams.endTime = ""

@@ -1,23 +1,24 @@
 import { TOKEN_KEY } from '../../constants/token_key'
 import { LoginForm, LoginFormModel } from '../../models/user'
-import {login} from '../../api'
+import { login } from '../../api'
 import { UserSettingClass } from '../../utils/setting'
 import router from '@ohos.router'
 
 PersistentStorage.PersistProp(TOKEN_KEY, "")
+
 @Entry
 @Component
 struct Login {
   @State
-  showLoading:boolean =false
+  showLoading: boolean = false
   //不推荐这种写法
   // @State
   // accountForm:Partial<LoginForm>={}
 
   @State
-  accountForm:LoginFormModel=new LoginFormModel({
-    account:'zhangfuyu',
-    password:'123456'
+  accountForm: LoginFormModel = new LoginFormModel({
+    account: 'zhangfuyu',
+    password: '123456'
   })
 
   @Styles
@@ -30,27 +31,27 @@ struct Login {
   }
 
   //检查账户和密码的校验
-  getFormValidate(){
-    if(this.accountForm.account&& this.accountForm.password){
+  getFormValidate() {
+    if (this.accountForm.account && this.accountForm.password) {
       return true
     }
     return false
   }
 
-  async login(){
-    try{
-      this.showLoading=true
-      const token= await login(this.accountForm)
+  async login() {
+    try {
+      this.showLoading = true
+      const token = await login(this.accountForm)
       //写入持久化
-      AppStorage.Set<string>(TOKEN_KEY,token)
+      AppStorage.Set<string>(TOKEN_KEY, token)
       new UserSettingClass(getContext(this)).setUserToken(token)
       router.replaceUrl({
-        url:'pages/Index/Index'
+        url: 'pages/Index/Index'
       })
-    }catch (error){
-      
+    } catch (error) {
+
     } finally {
-      this.showLoading=false
+      this.showLoading = false
     }
   }
 
@@ -71,46 +72,46 @@ struct Login {
       .margin({ top: 50, bottom: 50 })
 
       // 用户名输入框
-      TextInput({ placeholder: '请输入账号',text:this.accountForm.account})
+      TextInput({ placeholder: '请输入账号', text: this.accountForm.account })
         .inputStyle()
-        .onChange(value=>{
-            this.accountForm.account=value
+        .onChange(value => {
+          this.accountForm.account = value
         })
-        .onSubmit(()=>{
-          if(this.getFormValidate()){
+        .onSubmit(() => {
+          if (this.getFormValidate()) {
             this.login()
           }
         })
 
       // 密码框
-      TextInput({ placeholder: '请输入密码' ,text:this.accountForm.password})
+      TextInput({ placeholder: '请输入密码', text: this.accountForm.password })
         .inputStyle()
         .type(InputType.Password) // 密码框
         .showPasswordIcon(true) // 显示密码按钮
-        .onChange(value=>{
-          this.accountForm.password=value
+        .onChange(value => {
+          this.accountForm.password = value
         })
-        .onSubmit(()=>{
-          if(this.getFormValidate()){
+        .onSubmit(() => {
+          if (this.getFormValidate()) {
             this.login()
           }
         })
       // 登录按钮
       Button({ type: ButtonType.Capsule }) {
         Row() {
-          if(this.showLoading){
+          if (this.showLoading) {
             LoadingProgress().width(20).height(20).margin({ right: 12 }).color($r('app.color.white'))
           }
 
           Text('登录').fontColor($r('app.color.white'))
         }
       }
-      .backgroundColor(this.getFormValidate()?$r('app.color.primary'):$r('app.color.primary_disabled'))
+      .backgroundColor(this.getFormValidate() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
       .width('100%')
       .height(50)
       .margin({ top: 50 })
       .enabled(this.getFormValidate())
-      .onClick(()=>{
+      .onClick(() => {
         this.login()
       })
     }
