@@ -10,6 +10,7 @@
     "pages/ExceptionReport/ExceptionReport",
     "pages/SelectLocation/SelectLocation",
     "pages/ExceptionReport/ExceptionDetail",
-    "pages/Navigation/NavigationPage"
+    "pages/Navigation/NavigationPage",
+    "pages/Index/Message/MessageDetail"
   ]
 }

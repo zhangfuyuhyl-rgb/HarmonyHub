@@ -444,7 +444,8 @@ struct TaskDetail {
             }
           }
           if (this.taskDetailData.status === TaskTypeEnum.Line ||
-          this.taskDetailData.status === TaskTypeEnum.Delivered
+          this.taskDetailData.status === TaskTypeEnum.Delivered ||
+          this.taskDetailData.status === TaskTypeEnum.Finish
           ) {
             WustToggleCard({ title: '交货信息' }) {
               this.getDeliveredContent()
@@ -456,7 +457,9 @@ struct TaskDetail {
         bottom: 130
       })
 
-      this.getBottomBtn()
+      if (this.taskDetailData.status !== TaskTypeEnum.Finish) { //只有在非完成的情况下才显示底部按钮
+        this.getBottomBtn()
+      }
     }
     .backgroundColor($r('app.color.background_page'))
     .height('100%')

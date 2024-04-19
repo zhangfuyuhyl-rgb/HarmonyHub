@@ -139,7 +139,7 @@ struct TaskList {
           .backgroundColor($r('app.color.background_page'))
           .height(32)
           .onChange(value => {
-            this.queryParams.transportTaskId = value
+            //this.queryParams.transportTaskId = value
           })
           .onSubmit(async (value) => { //当点击输入法那个右下角的确定时该函数响应
             this.layer.open()
