@@ -11,6 +11,9 @@
     "pages/SelectLocation/SelectLocation",
     "pages/ExceptionReport/ExceptionDetail",
     "pages/Navigation/NavigationPage",
-    "pages/Index/Message/MessageDetail"
+    "pages/Index/Message/MessageDetail",
+    "pages/Setting/BindMobile",
+    "pages/Setting/MessageSend",
+    "pages/Setting/ChangePassword"
   ]
 }
