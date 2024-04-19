@@ -42,6 +42,7 @@ export interface DailyMileage {
   /** 里程，单位：公里;计算公式：原始数据（单位米）/1000 四舍五入取整 */
   mileage: number | null;
 }
+
 export class LoginFormModel implements LoginForm {
   account: string = ''
   password: string = ''
@@ -51,6 +52,7 @@ export class LoginFormModel implements LoginForm {
     this.password = model.password
   }
 }
+
 export class UserInfoModel implements UserInfo {
   avatar: string = ''
   name: string = ''
@@ -64,6 +66,7 @@ export class UserInfoModel implements UserInfo {
     this.phone = model.phone
   }
 }
+
 export class UserTaskInfoParamsModel implements UserTaskInfoParams {
   month: string = ''
   year: string = ''
@@ -73,6 +76,7 @@ export class UserTaskInfoParamsModel implements UserTaskInfoParams {
     this.year = model.year
   }
 }
+
 export class UserTaskInfoModel implements UserTaskInfo {
   completedAmounts: number = 0
   dailyMileage: DailyMileage[] = []
@@ -86,6 +90,7 @@ export class UserTaskInfoModel implements UserTaskInfo {
     this.transportMileage = model.transportMileage
   }
 }
+
 export class DailyMileageModel implements DailyMileage {
   dateTime: string | null = null
   mileage: number | null = null
@@ -95,3 +100,5 @@ export class DailyMileageModel implements DailyMileage {
     this.mileage = model.mileage
   }
 }
+
+

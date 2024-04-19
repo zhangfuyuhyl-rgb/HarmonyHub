@@ -1,19 +1,24 @@
-
-import { LoginFormModel, UserInfoModel ,UserTaskInfoModel,UserTaskInfoParamsModel} from '../models/user'
+import { LoginFormModel, UserInfoModel, UserTaskInfoModel, UserTaskInfoParamsModel, UserCarDataTypeModel
+} from '../models'
 import { Request } from '../utils/request'
 
 //登录接口实现
-export const login =(data:LoginFormModel)=>{
-  return Request.post<string>("/login/account",data)
+export const login = (data: LoginFormModel) => {
+  return Request.post<string>("/login/account", data)
 }
 
 //获取用户信息的接口
 
-export const getUserInfo =()=>{
+export const getUserInfo = () => {
   return Request.get<UserInfoModel>("/users")
 }
 
 //获取用户任务数据
-export const getUserTaskInfo=(data:UserTaskInfoParamsModel)=>{
-  return Request.get<UserTaskInfoModel>("/users/taskReport",data)
+export const getUserTaskInfo = (data: UserTaskInfoParamsModel) => {
+  return Request.get<UserTaskInfoModel>("/users/taskReport", data)
+}
+
+// 获取用户车辆信息
+export const getUserCarInfo = () => {
+  return Request.get<UserCarDataTypeModel>("/users/truck")
 }
