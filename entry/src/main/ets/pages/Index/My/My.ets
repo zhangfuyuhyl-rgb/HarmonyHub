@@ -127,7 +127,11 @@ struct My {
             url: "pages/Car/Car"
           })
         } })
-        WustCardItem({ leftTitle: '任务数据', rightTitle: "" })
+        WustCardItem({ leftTitle: '任务数据', rightTitle: "", onRightClick: () => {
+          router.pushUrl({
+            url: "pages/UserTask/UserTask"
+          })
+        } })
         WustCardItem({ leftTitle: '任务设置', rightTitle: "", showBottomBorder: false
         , onRightClick: () => {
             //promptAction.showToast({message:'还不错'})

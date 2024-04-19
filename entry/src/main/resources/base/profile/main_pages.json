@@ -15,6 +15,7 @@
     "pages/Setting/BindMobile",
     "pages/Setting/MessageSend",
     "pages/Setting/ChangePassword",
-    "pages/Car/Car"
+    "pages/Car/Car",
+    "pages/UserTask/UserTask"
   ]
 }
