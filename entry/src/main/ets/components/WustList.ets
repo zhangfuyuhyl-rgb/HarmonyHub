@@ -1,6 +1,7 @@
 import { WustLoading } from './WustLoading'
 import { ListDataSource } from '../models/base_datasource'
 import vibrator from '@ohos.vibrator';
+import { AVPlayerClass } from '../utils/av_player'
 
 @Component
 struct WustList {
@@ -97,6 +98,7 @@ struct WustList {
         this.refreshIng = false //取消加载动画
         this.loading = false //关闭上拉加载状态（避免当全部数据加载完时，loading永远处于true状态）
         vibrator.startVibration({ duration: 300, type: 'time' }, { id: 0, usage: 'touch' })
+        AVPlayerClass.playAudio("success.wav", getContext(this))
       }
     })
   }
