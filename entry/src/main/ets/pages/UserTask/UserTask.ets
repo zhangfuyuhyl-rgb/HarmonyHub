@@ -1,6 +1,7 @@
-import { WustNavBar, WustLoading } from '../../components'
+import { WustNavBar, WustLoading, WustCalendar } from '../../components'
 import { UserTaskInfoModel, UserTaskInfo, UserTaskInfoParamsModel } from '../../models'
 import { getUserTaskInfo } from '../../api'
+import DayJs from 'dayjs'
 
 @Entry
 @Component
@@ -72,6 +73,9 @@ struct UserTask {
         bottom: 20
       })
 
+      WustCalendar({ currentDate: DayJs().format("YYYY-MM-DD"), changeMonth: (value) => {
+        this.queryParams.year = value.year, this.queryParams.month = value.month, this.getUserTask()
+      } })
     }
     .height('100%').backgroundColor($r('app.color.background_page'))
   }
