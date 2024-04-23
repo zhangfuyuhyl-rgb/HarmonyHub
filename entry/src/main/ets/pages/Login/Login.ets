@@ -22,7 +22,8 @@ struct Login {
   })
 
   @Styles
-  inputStyle() {
+  inputStyle2() {
+
     .backgroundColor('#fff')
     .border({ color: $r('app.color.background_divider'), width: { bottom: 1 } })
     .width('100%')
@@ -73,7 +74,7 @@ struct Login {
 
       // 用户名输入框
       TextInput({ placeholder: '请输入账号', text: this.accountForm.account })
-        .inputStyle()
+        .inputStyle2()
         .onChange(value => {
           this.accountForm.account = value
         })
@@ -85,7 +86,7 @@ struct Login {
 
       // 密码框
       TextInput({ placeholder: '请输入密码', text: this.accountForm.password })
-        .inputStyle()
+        .inputStyle2()
         .type(InputType.Password) // 密码框
         .showPasswordIcon(true) // 显示密码按钮
         .onChange(value => {

@@ -6,8 +6,6 @@ import { AVPlayerClass } from '../utils/av_player'
 @Component
 struct WustList {
   @State
-  refreshIng: boolean = false
-  @State
   loading: boolean = false //控制上拉加载的锁
   onLoad: () => void = () => {
   } //上拉加载的函数
@@ -187,20 +185,6 @@ struct WustList {
         }
       })
     }
-
-    //    Refresh({ refreshing: $$this.refreshIng }) {
-
-    //     }.onStateChange(async value => {
-    //       if (value === RefreshStatus.Refresh) {
-    //         //下拉刷新
-    //         await this.onRefresh()
-    //         this.refreshIng = false //取消加载动画
-    //         this.loading = false //关闭上拉加载状态（避免当全部数据加载完时，loading永远处于true状态）
-    //         vibrator.startVibration({ duration: 300, type: 'time' }, { id: 0, usage: 'touch' })
-    //         AVPlayerClass.playAudio("success.wav", getContext(this))
-    //       }
-    //     })
-    //   }
   }
 }
 // 加载的状态

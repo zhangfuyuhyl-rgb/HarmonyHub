@@ -16,6 +16,7 @@
     "pages/Setting/MessageSend",
     "pages/Setting/ChangePassword",
     "pages/Car/Car",
-    "pages/UserTask/UserTask"
+    "pages/UserTask/UserTask",
+    "pages/Listen/Listen"
   ]
 }
