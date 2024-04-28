@@ -97,7 +97,7 @@ export default class EntryAbility extends UIAbility {
         })
       })
       AVPlayerClass.playAudio("reminder.mp3", this.context)
-    }, 10000)
+    }, 20000)
   }
 
   onWindowStageDestroy() {

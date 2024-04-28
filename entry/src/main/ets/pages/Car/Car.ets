@@ -1,6 +1,6 @@
 import { WustNavBar, WustCardItem } from '../../components'
 import { getUserCarInfo } from '../../api'
-import { UserCarDataTypeModel, UserCarDataType, ImageList } from '../../models'
+import { UserCarDataTypeModel, UserCarDataType, ImageList, ImageListModel } from '../../models'
 
 @Entry
 @Component
@@ -14,6 +14,12 @@ struct Car {
 
   async getUserCarInfo() {
     this.userCarInfo = await getUserCarInfo()
+    this.userCarInfo.pictureList[0] = new ImageListModel({
+      url: "https://www.chinatruck.org/uploadfile/2018/0711/20180711091100881.jpg"
+    })
+    this.userCarInfo.pictureList[1] = new ImageListModel({
+      url: "https://www.chinatruck.org/uploadfile/2018/0711/20180711091100881.jpg"
+    })
   }
 
   @Builder

@@ -437,7 +437,8 @@ struct TaskDetail {
           }
 
           if (this.taskDetailData.status === TaskTypeEnum.Waiting ||
-          this.taskDetailData.status === TaskTypeEnum.Delivered //这个和下面那个都是为了在已完成这里复用组件显示提交货信息
+          this.taskDetailData.status === TaskTypeEnum.Delivered ||
+          this.taskDetailData.status === TaskTypeEnum.Finish //这个和下面那个都是为了在已完成这里复用组件显示提交货信息
           ) {
             WustToggleCard({ title: '提货信息' }) {
               this.getPickUpContent()

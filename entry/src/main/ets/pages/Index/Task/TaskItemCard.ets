@@ -1,52 +1,60 @@
 import router from '@ohos.router';
 import { TaskListItem, TaskListItemModel, TaskTypeEnum } from '../../../models/task'
+
 @Preview
 @Component
 struct TaskItemCard {
-
-  taskItemData:TaskListItemModel = new TaskListItemModel({} as TaskListItem)
+  taskItemData: TaskListItemModel = new TaskListItemModel({} as TaskListItem)
 
   //获取按钮  写成函数是为了方便后续添加其他的判断条件
-  getBtnEnable(){
+  getBtnEnable() {
     //有一个可提货的情况
-    if(this.taskItemData.enablePickUp) {
+    if (this.taskItemData.enablePickUp) {
       return true;
     }
     //在途和回车登记（因为前面已经限制过只能有一个待提货，所以这里只会有一个在途或者回车登记）
-    const value=this.taskItemData.status.toString()
-    switch(value){
+    const value = this.taskItemData.status.toString()
+    switch (value) {
       case TaskTypeEnum.Line.toString():
       case TaskTypeEnum.Delivered.toString():
+      case TaskTypeEnum.Finish.toString():
         return true
     }
     return false;
   }
 
   //获取按钮显示的文本
-  getBtnText(){
+  getBtnText() {
     //接口文档写的是string，但实际返回的是number
-    const value=this.taskItemData.status.toString()
-    switch(value){
+    const value = this.taskItemData.status.toString()
+    switch (value) {
       case TaskTypeEnum.Waiting.toString():
-      return "提货"
+        return "提货"
+        break;
       case TaskTypeEnum.Line.toString():
         return "交货"
+        break;
       case TaskTypeEnum.Delivered.toString():
         return "回车登记"
+        break;
+      case TaskTypeEnum.Finish.toString():
+        return "查看详情"
+        break;
       default:
         return ""
     }
   }
 
   //去提货
-  toPickUp(){
+  toPickUp() {
     router.pushUrl({
-      url:'pages/TaskDetail/TaskDetail',
-      params:{
-        id:this.taskItemData.id
+      url: 'pages/TaskDetail/TaskDetail',
+      params: {
+        id: this.taskItemData.id
       }
     })
   }
+
   build() {
     Column() {
       Row() {
@@ -96,19 +104,21 @@ struct TaskItemCard {
       Row() {
         Column() {
           Text('提货时间').fontSize(14).fontColor($r('app.color.text_secondary'))
-          Text(this.taskItemData.planDepartureTime).fontSize(14).fontColor($r('app.color.text_secondary')).margin({ top: 4 })
+          Text(this.taskItemData.planDepartureTime)
+            .fontSize(14)
+            .fontColor($r('app.color.text_secondary'))
+            .margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start)
 
         Button(this.getBtnText(), { type: ButtonType.Capsule })
-          .backgroundColor(this.getBtnEnable()?$r('app.color.primary'):$r('app.color.primary_disabled'))
+          .backgroundColor(this.getBtnEnable() ? $r('app.color.primary') : $r('app.color.primary_disabled'))
           .fontColor($r("app.color.white"))
           .fontSize(14)
           .height(32)
           .enabled(this.getBtnEnable())
-          .onClick(()=>{
+          .onClick(() => {
             this.toPickUp()
           })
-
       }.justifyContent(FlexAlign.SpaceBetween).width('100%')
     }
     .margin({ left: 15, right: 15, top: 15 })
